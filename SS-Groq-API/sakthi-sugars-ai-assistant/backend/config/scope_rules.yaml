@@ -1,0 +1,125 @@
+# ==============================================================================
+# Sakthi Sugars AI Assistant - Pre-LLM Governance Scope Rules
+# ==============================================================================
+# Defines governance states, security boundaries, unsupported corporate departments,
+# date coverage bounds, and general greeting rules.
+
+governance_states:
+  IN_SCOPE:
+    description: "Clearly supported Sakthi Sugars cane management & business capability."
+    action: "RETRIEVE"
+    llm_required: true
+
+  UNCERTAIN:
+    description: "Uncertain or partial domain match. Passed to semantic routing & LLM."
+    action: "SEMANTIC_ROUTE"
+    llm_required: true
+
+  SUPPORTED_BUT_AMBIGUOUS:
+    description: "Supported Sakthi Sugars capability but lacks necessary context or entity identifier."
+    action: "CLARIFY"
+    llm_required: false
+
+  SUPPORTED_BUT_NO_DATA:
+    description: "Supported business capability, but the requested season or year is outside recorded bounds."
+    action: "RETRIEVE"
+    llm_required: false
+
+  DATA_AVAILABILITY_UNKNOWN:
+    description: "Historical year requested is outside plausible bounds (< 2010 or > 2027) and unverified."
+    action: "RETRIEVE"
+    llm_required: false
+
+  OUT_OF_SCOPE:
+    description: "Clearly unrelated to Sakthi Sugars business domain (sports, trivia, general coding, politics)."
+    action: null
+    llm_required: false
+
+  UNSUPPORTED_BUSINESS:
+    description: "Corporate departments not in Cane Management System (HR, payroll, bank accounts, sister NBFCs)."
+    action: null
+    llm_required: false
+
+  GENERAL:
+    description: "Greetings and general assistant capabilities."
+    action: null
+    llm_required: false
+
+date_coverage:
+  known_plausible_min_year: 2010
+  known_plausible_max_year: 2027
+  historical_recovery_rate_years:
+    min_year: 2021
+    max_year: 2026
+
+greetings:
+  phrases:
+    - "hi"
+    - "hello"
+    - "hey"
+    - "good morning"
+    - "good afternoon"
+    - "good evening"
+    - "namaste"
+    - "vanakkam"
+  response: >
+    Hello! I am the Sakthi Sugars AI Assistant. I can help analyze Sakthi Sugars
+    business data including cane crushing, weighment records, plotwise cane supply,
+    farmer history, standing crop balance area, active farmer counts, and seasonal reports.
+    How can I assist you today?
+
+out_of_scope:
+  phrases:
+    - "cricket"
+    - "football"
+    - "world cup"
+    - "prime minister"
+    - "president of"
+    - "chief minister"
+    - "cm of"
+    - "capital of"
+    - "tell me a joke"
+    - "write a poem"
+    - "weather in chennai"
+    - "weather in coimbatore"
+    - "weather in bangalore"
+    - "weather in delhi"
+    - "weather in mumbai"
+    - "weather in london"
+    - "sort a list"
+    - "write a python"
+    - "write python"
+    - "write a java"
+    - "write a program"
+    - "write code"
+    - "how to code"
+    - "what is the capital"
+    - "who won"
+    - "movie"
+    - "song"
+    - "recipe"
+    - "color of sky"
+    - "orange color"
+    - "qwerty keyboard"
+    - "when did ganthi born"
+    - "do you want to die"
+    - "who is dr.sk"
+  response: >
+    This assistant is designed to answer questions related to Sakthi Sugars business
+    and cane-management data. The requested question is outside the supported data scope.
+
+unsupported_business:
+  patterns:
+    - "\\b(?:salary|payroll|ctc|pay\\s*slip|compensation|bonus|increment|allowance)\\b"
+    - "\\b(?:employee\\s+leave|casual\\s+leave|sick\\s+leave|vacation\\s+balance|attendance\\s+record)\\b"
+    - "\\b(?:performance\\s+appraisal|performance\\s+rating|promotion|kpi)\\b"
+    - "\\b(?:hiring|recruitment|job\\s+opening|vacancy|interview)\\b"
+    - "\\b(?:hr\\s+policy|human\\s+resources|disciplinary\\s+action)\\b"
+    - "\\b(?:bank\\s+account|routing\\s+number|ifsc|credit\\s+score|cibil)\\b"
+    - "\\b(?:fixed\\s+deposit|recurring\\s+deposit|savings\\s+account)\\b"
+    - "\\b(?:sakthi\\s+finance|sugars?\\s+total\\s+income|company\\s+net\\s+profit)\\b"
+    - "\\b(?:stock\\s+price|share\\s+price|market\\s+cap|dividend\\s+history)\\b"
+    - "\\b(?:legal\\s+case|court\\s+case|litigation|fir\\s+number)\\b"
+  response: >
+    That business topic is not available in the Sakthi Sugars data sources
+    supported by this assistant.

@@ -1,0 +1,30 @@
+# ==============================================================================
+# SAKTHI SUGARS AI ASSISTANT - RUN COMMANDS
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# TERMINAL 1: BACKEND (FastAPI - Port 8000)
+# ------------------------------------------------------------------------------
+cd "SS-Groq-API/sakthi-sugars-ai-assistant/backend"
+
+source venv/bin/activate 
+
+export DYLD_LIBRARY_PATH="/opt/homebrew/opt/openssl@3/lib:$DYLD_LIBRARY_PATH"
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# (Alternative single script to start backend)
+# ./start_backend.sh
+
+# API Documentation / Swagger: http://localhost:8000/docs
+
+
+# ------------------------------------------------------------------------------
+# TERMINAL 2: FRONTEND (React + Vite - Port 5174)
+# ------------------------------------------------------------------------------
+cd "SS-Groq-API/sakthi-sugars-ai-assistant/frontend"
+npm run dev
+
+# Frontend Web Application: http://localhost:5174
+
+
+# Frontend Web Application: http://localhost:5174

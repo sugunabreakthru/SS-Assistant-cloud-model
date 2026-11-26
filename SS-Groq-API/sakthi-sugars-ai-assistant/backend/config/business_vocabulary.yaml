@@ -1,0 +1,173 @@
+# ==============================================================================
+# Sakthi Sugars AI Assistant - Business Vocabulary & Domain Knowledge
+# ==============================================================================
+# Canonical units, divisions, metric catalogs, dimensions, holding categories,
+# calendar rules, and curated business knowledge answers.
+
+units:
+  unit_1:
+    code: "SNR"
+    name: "Sakthinagar"
+    location: "Appakudal, Erode District, Tamil Nadu"
+  unit_2:
+    code: "SGA"
+    name: "Sivaganga"
+    location: "Padamathur, Sivaganga District, Tamil Nadu"
+  unit_4:
+    code: "MOD"
+    name: "Modakurichi"
+    location: "Modakurichi, Erode District, Tamil Nadu"
+
+divisions:
+  - "ammapet"
+  - "anthiyur"
+  - "athani"
+  - "bhavani"
+  - "bhavanisagar"
+  - "chittar"
+  - "erode"
+  - "erode - u1"
+  - "gobi (east)"
+  - "gobi (west)"
+  - "gobi east"
+  - "gobi west"
+  - "kallipatti"
+  - "kanjikoil"
+  - "kasipalayam"
+  - "kavindapadi"
+  - "kavunthapadi"
+  - "kodumudi"
+  - "kolathur"
+  - "kurumandur"
+  - "modakkurichi"
+  - "modakurichi"
+  - "nambiyur"
+  - "perundurai"
+  - "punjai puliampatti"
+  - "sakthinagar"
+  - "sathyamangalam"
+  - "sirumugai"
+  - "sivaganga"
+  - "t.n. palayam"
+  - "t.n.palayam"
+  - "thalavadi"
+  - "tn palayam"
+  - "ur - division"
+  - "ur division"
+  - "veerapandi"
+
+metrics:
+  CANE_CRUSHING:
+    label: "Cane Crushed"
+    unit: "Tonnes"
+    table: "mis_cms_weighment"
+    description: "Total net cane weight crushed at factory weighbridges."
+  CANE_SUPPLY:
+    label: "Cane Supplied"
+    unit: "Tonnes"
+    table: "mis_cms_weighment"
+    description: "Net weight of cane received from registered/unregistered growers."
+  AVERAGE_YIELD:
+    label: "Average Yield"
+    unit: "Tonnes / Acre"
+    table: "mis_cms_plotwise_supply"
+    formula: "SUM(Crushed_Qty) / NULLIF(SUM(Extent), 0)"
+    description: "Average cane productivity per acre harvested."
+  FARMER_COUNT:
+    label: "Active Farmer Count"
+    unit: "Ryots"
+    table: "mis_cms_farmer_count"
+    description: "Count of active ryots cultivating sugarcane."
+  AREA:
+    label: "Cultivated / Balance Extent"
+    unit: "Acres"
+    table: "mis_cms_registration"
+    description: "Registered crop area or standing balance area."
+  RAINFALL:
+    label: "Rainfall"
+    unit: "Millimeters / Centimetres"
+    table: "mis_rainfall_data"
+    description: "Daily and seasonal precipitation measurements."
+  RECOVERY_RATE:
+    label: "Sugar Recovery Percentage"
+    unit: "%"
+    table: "historical_sugar_recovery_rate"
+    formula: "(Sugar Produced / Cane Crushed) * 100"
+    description: "Annual sucrose extraction percentage from cane crushed."
+  MECHANIZED_HARVESTING:
+    label: "Mechanized Harvesting Extent"
+    unit: "Acres / Plots"
+    table: "mis_cms_plotwise_supply"
+    description: "Plots harvested using combine cane harvesters."
+  TARGET_ACHIEVEMENT:
+    label: "Target vs Achievement"
+    unit: "Acres"
+    table: "mis_cms_target_data"
+    description: "Planting target acreage versus actual registered area."
+  DISPOSAL_LOSS:
+    label: "Crop Disposal Loss"
+    unit: "Acres"
+    table: "mis_cms_plot_disposal_extent"
+    description: "Acreage lost to local crushing, jaggery, or perishing."
+  CANE_DIVERSION:
+    label: "Cane Diversion Quantity"
+    unit: "Tonnes"
+    table: "mis_cms_cane_diversion"
+    description: "Quantity of sugarcane diverted between factory units."
+
+dimensions:
+  DIVISION: "\\bdivision(?:\\s*[- ]?\\s*wise)?\\b"
+  SECTION: "\\bsection(?:\\s*[- ]?\\s*wise)?\\b"
+  VARIETY: "\\bvariet(?:y|ies)(?:\\s*[- ]?\\s*wise)?\\b"
+  MONTH: "\\bmonths?(?:\\s*[- ]?\\s*wise)?\\b"
+  UNIT: "\\b(?:unit|factory|plant)(?:s)?(?:\\s*[- ]?\\s*wise)?\\b"
+  SEASON: "\\bseasons?(?:\\s*[- ]?\\s*wise)?\\b"
+  PLANT_RATOON: "\\b(?:plant|ratoon)(?:\\s*[- ]?\\s*wise)?\\b"
+  AGE: "\\bage(?:\\s*[- ]?\\s*wise)?\\b"
+
+farmer_holding_categories:
+  small:
+    label: "Small Ryots"
+    range: "< 2.5 Acres"
+  medium:
+    label: "Medium Ryots"
+    range: "2.5 to 5.0 Acres"
+  large:
+    label: "Large Ryots"
+    range: "> 5.0 Acres"
+
+calendar_definitions:
+  financial_year:
+    start_month: 4
+    end_month: 3
+    description: "Indian Financial Year running April 1 to March 31."
+  sugar_season:
+    start_month: 10
+    end_month: 9
+    description: "Sugar Season Year (SY) running October 1 to September 30."
+
+knowledge_answers:
+  financial_year: >
+    Sakthi Sugars follows the standard Indian Financial Year (FY) running from
+    April 1 to March 31 of the subsequent calendar year. For instance, FY 2024-25
+    spans April 1, 2024 through March 31, 2025. This is distinct from the Sugar Seasonal
+    Year (SY), which runs from October 1 to September 30.
+  ratoon: >
+    In sugarcane cultivation, Plant Cane ('P') is the initial crop established from seed cane setts.
+    Ratoon Cane ('R-1', 'R-2', etc.) is the subsequent regrowth sprouting from the stool/roots
+    remaining in the ground after the previous crop has been harvested.
+  cane_age: >
+    At Sakthi Sugars, Cane Age is measured as the duration in DAYS from the Planting or Ratoon initiation
+    date (DateOfPlantRatoon) to the harvest or weighment date (DATEDIFF(day, DateOfPlantRatoon, WeighmentDate)),
+    or divided by 30 for age in months. Cane age represents chronological maturity and must not be confused with
+    Plant/Ratoon crop type.
+  factory_units: >
+    Sakthi Sugars operates three primary factory manufacturing units:
+    Unit 1 ('SNR') at Sakthinagar (Appakudal, Erode District),
+    Unit 2 ('SGA') at Sivaganga (Padamathur, Sivaganga District), and
+    Unit 4 ('MOD') at Modakurichi (Erode District).
+  about_sakthi_sugars: >
+    Sakthi Sugars Limited is a premier Indian sugar manufacturer operating factory units across
+    Tamil Nadu (Sakthinagar, Sivaganga, and Modakurichi). The Cane Management System (CMS) manages
+    farmer agreements, registered acreage, cane varieties, field disposal, transport logistics,
+    and mill weighbridge crushing operations.

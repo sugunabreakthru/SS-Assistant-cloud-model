@@ -1,0 +1,96 @@
+# ==============================================================================
+# Sakthi Sugars AI Assistant - Synonyms, Aliases & Normalization Rules
+# ==============================================================================
+# Maps colloquial terms, agricultural synonyms, entity aliases, and typos
+# to canonical business vocabulary.
+
+action_prefixes:
+  strip_patterns:
+    - "^\\s*(?:please\\s+)?(?:tell\\s+me|show\\s+me|give\\s+me|can\\s+you\\s+(?:give|show|tell)|could\\s+you\\s+(?:give|show|tell)|what\\s+is|what\\s+are|how\\s+much|how\\s+many|i\\s+want\\s+to\\s+know|kindly\\s+(?:give|show|provide)|fetch|display|get\\s+me)\\b"
+  canonical_prefix: "Show"
+
+spelling_and_typos:
+  former: "farmer"
+  formers: "farmers"
+  ryot: "farmer"
+  ryots: "farmers"
+  grower: "farmer"
+  growers: "farmers"
+  crush: "crushing"
+  crushed: "crushing"
+  supplied: "supply"
+  acreage: "extent"
+  acre: "extent"
+  acres: "extent"
+  area: "extent"
+  bhavan: "bhavani"
+  kavunthapadi: "kavindapadi"
+  modakkurichi: "modakurichi"
+  "tn palayam": "t.n. palayam"
+  "tnpalayam": "t.n. palayam"
+  "seed cane": "setts"
+  "seed distribution": "setts supply"
+  "rain": "rainfall"
+
+unit_aliases:
+  unit_1:
+    - "unit 1"
+    - "unit-1"
+    - "unit1"
+    - "unit i"
+    - "u1"
+    - "snr"
+    - "sakthinagar"
+    - "appakudal"
+  unit_2:
+    - "unit 2"
+    - "unit-2"
+    - "unit2"
+    - "unit ii"
+    - "u2"
+    - "sga"
+    - "sivaganga"
+    - "padamathur"
+  unit_4:
+    - "unit 4"
+    - "unit-4"
+    - "unit4"
+    - "unit iv"
+    - "u4"
+    - "mod"
+    - "modakurichi"
+
+crop_type_aliases:
+  plant:
+    - "plant"
+    - "plant cane"
+    - "fresh planting"
+    - "p"
+  ratoon:
+    - "ratoon"
+    - "ratoon cane"
+    - "regrowth"
+    - "r"
+    - "r1"
+    - "r2"
+    - "r-1"
+    - "r-2"
+
+period_aliases:
+  financial_year:
+    - "financial year"
+    - "fin year"
+    - "fy"
+    - "f.y."
+    - "f.y"
+  season:
+    - "season"
+    - "seasons"
+    - "sugar season"
+    - "crop season"
+    - "sy"
+    - "s.y."
+  calendar_year:
+    - "calendar year"
+    - "year"
+    - "cy"

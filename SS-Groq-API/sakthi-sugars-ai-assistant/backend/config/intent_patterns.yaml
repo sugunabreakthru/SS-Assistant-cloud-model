@@ -1,0 +1,456 @@
+# ==============================================================================
+# Sakthi Sugars AI Assistant - Business Capability Intent Patterns
+# ==============================================================================
+# Maps business capability domains to canonical intents, metrics, database tables,
+# and semantic matching patterns. Evaluated in top-to-bottom priority order.
+
+capabilities:
+  # 1. Historical Sugar Recovery Rate (Knowledge Base & Annual Report Data)
+  historical_sugar_recovery_rate:
+    domain: "historical_sugar_recovery_rate"
+    intent: "RECOVERY_RATE"
+    metric: "RECOVERY_RATE"
+    table_id: "historical_sugar_recovery_rate"
+    semantic_patterns:
+      - "\\bsugar\\s+recovery\\b"
+      - "\\brecovery\\s+rate\\b"
+      - "\\brecovery\\s*%"
+      - "\\brecovery\\s+percentage\\b"
+      - "\\bannual\\s+recovery\\b"
+      - "\\bhighest\\s+recovery\\b"
+      - "\\blowest\\s+recovery\\b"
+
+  # 2. Target vs Achievement (Planting Targets, Agreements, & Registered Acreage)
+  target_vs_achievement:
+    domain: "target_vs_achievement"
+    intent: "TARGET_ACHIEVEMENT"
+    metric: "TARGET_ACHIEVEMENT"
+    table_id: "mis_cms_target_data"
+    semantic_patterns:
+      - "\\btarget\\s+vs\\s+achie(?:vement|ve)\\b"
+      - "\\bplanting\\s+targets?\\b"
+      - "\\btarget\\s+extent\\b"
+      - "\\btarget\\s+to\\s+date\\b"
+      - "\\bdivisionwise\\s+target\\b"
+      - "\\btarget\\s+gap\\b"
+      - "\\btargets?\\s+and\\s+achievements?\\b"
+      - "\\bachievement\\b"
+      - "\\btargets?\\b"
+
+  # 3. Cane Balance Area (Standing Unharvested Crop & Daily Balance)
+  cane_balance_area:
+    domain: "cane_balance_area"
+    intent: "CANE_BALANCE_AREA"
+    metric: "AREA"
+    table_id: "mis_cms_registration"
+    semantic_patterns:
+      - "\\bbalan[ce]+\\s+area\\b"
+      - "\\bstanding\\s+crop\\b"
+      - "\\bunharvested\\s+(?:area|crop|cane)\\b"
+      - "\\bbal_extent\\b"
+      - "\\bbalance\\s+cane\\b"
+      - "\\bpending\\s+harvest\\s+balance\\b"
+      - "\\bstanding\\s+cane\\b"
+      - "\\bbalance\\s+area\\s+for\\s+the\\s+day\\b"
+      - "\\bmd\\s+registration\\s+review\\b"
+      - "\\bmonthly\\s+balance\\s+area\\b"
+      - "\\bplant\\s+ratoon\\s+breakup\\s+for\\s+(?:the\\s+)?balance\\s+area\\b"
+      - "\\bclosing\\s+balance\\s+for\\b"
+
+  # 4. Active Farmer Count & Farmer Attrition
+  farmer_count:
+    domain: "farmer_count"
+    intent: "FARMER_COUNT"
+    metric: "FARMER_COUNT"
+    table_id: "mis_cms_farmer_count"
+    semantic_patterns:
+      - "\\b(?:farmer|former)\\s+count\\b"
+      - "\\bactive\\s+farmers?\\b"
+      - "\\bnet\\s+farmer\\s+count\\b"
+      - "\\bclosing\\s+area\\b"
+      - "\\bclosing\\s+extent\\b"
+      - "\\bclosing\\s+nos\\b"
+      - "\\bopening\\s+extent\\b"
+      - "\\bopening\\s+nos\\b"
+      - "\\bnew\\s+farmers?\\b"
+      - "\\bdiscontinued\\s+farmers?\\b"
+      - "\\bexit\\s+farmers?\\b"
+      - "\\bexited\\s+(?:from\\s+)?(?:sugar\\s*)?cane\\b"
+      - "\\bstopped\\s+cultivating\\b"
+      - "\\bleft\\s+sugarcane\\b"
+      - "\\bfarmer\\s+extent\\s+report\\b"
+
+  # 5. Farmer History (Ryot Multi-Season Track Record)
+  farmer_history:
+    domain: "farmer_history"
+    intent: "FARMER_HISTORY"
+    metric: "FARMER_HISTORY"
+    table_id: "mis_cms_plotwise_supply"
+    semantic_patterns:
+      - "\\b(?:farmer|ryot|grower)\\s+history\\b"
+      - "\\bplot\\s+history\\b"
+      - "\\bpast\\s+supply\\b"
+      - "\\bhistorical\\s+supply\\b"
+      - "\\bplots?\\s+of\\s+farmer\\b"
+      - "\\bplots?\\s+with\\s+no\\s+supply\\b"
+      - "\\bunsupplied\\s+plots\\b"
+
+  # 6. Plot Disposal Loss (Perished Cane, Crop Damage, Jaggery / Local Crushing)
+  plot_disposal_loss:
+    domain: "plot_disposal_loss"
+    intent: "DISPOSAL_LOSS"
+    metric: "DISPOSAL_LOSS"
+    table_id: "mis_cms_plot_disposal_extent"
+    semantic_patterns:
+      - "\\bdisposal\\b"
+      - "\\bdisposed\\b"
+      - "\\bperished(?:\\s+cane|\\s+crop)?\\b"
+      - "\\bcrop\\s+loss\\b"
+      - "\\bdied\\s+crop\\b"
+      - "\\blocal\\s+crushing\\b"
+      - "\\bjaggery\\b"
+      - "\\bcountry\\s+sugar\\b"
+      - "\\botherwise\\s+disposal\\b"
+      - "\\bod\\s*extent\\b"
+      - "\\bfield\\s+loss\\b"
+
+  # 7. Rainfall & Agricultural Weather
+  rainfall_weather:
+    domain: "rainfall_weather"
+    intent: "RAINFALL"
+    metric: "RAINFALL"
+    table_id: "mis_rainfall_data"
+    semantic_patterns:
+      - "\\brain(?:fall)?\\b"
+      - "\\brainfallcms\\b"
+      - "\\brain\\s*days?\\b"
+      - "\\bweather\\b"
+      - "\\btemperature\\b"
+      - "\\bhumidity\\b"
+
+  # 8. Setts Supply & Seed Cane Distribution
+  setts_supply:
+    domain: "setts_supply"
+    intent: "SETTS_SUPPLY"
+    metric: "PLOT_SUPPLY"
+    table_id: "mis_cms_setts_supply_receipt"
+    semantic_patterns:
+      - "\\bsetts?\\b"
+      - "\\bseed\\s+cane\\b"
+      - "\\bseed\\s+distribution\\b"
+      - "\\bsetts\\s+supply\\b"
+      - "\\bsetts\\s+receipt\\b"
+      - "\\bsetts\\s+tonnes\\b"
+      - "\\bsetts\\s+transport\\s+subsidy\\b"
+
+  # 9. Cane Diversion (Inter-unit transfers)
+  cane_diversion:
+    domain: "cane_diversion"
+    intent: "CANE_DIVERSION"
+    metric: "CANE_DIVERSION"
+    table_id: "mis_cms_cane_diversion"
+    semantic_patterns:
+      - "\\bdiversion\\b"
+      - "\\bdiverted(?:\\s+cane)?\\b"
+      - "\\binter[- ]unit\\s+diversion\\b"
+      - "\\bmill\\s+diversion\\b"
+      - "\\bdiverted\\s+quantity\\b"
+
+  # 10. Mechanized Harvesting Operations
+  mechanized_harvesting:
+    domain: "mechanized_harvesting"
+    intent: "MECHANIZED_HARVESTING"
+    metric: "MECHANIZED_HARVESTING"
+    table_id: "mis_cms_plotwise_supply"
+    semantic_patterns:
+      - "\\bmechanized\\s+harvesting\\b"
+      - "\\bmechanised\\s+harvesting\\b"
+      - "\\bmachine\\s+harvesting\\b"
+      - "\\bmachine\\s+cutting\\b"
+      - "\\bharvester\\b"
+      - "\\bharvester_flag\\b"
+      - "\\bharvest\\s+flag\\b"
+      - "\\bplant\\s+spacing\\b"
+      - "\\brow\\s+spacing\\b"
+      - "\\b4\\.5\\s*(?:ft|feet)\\b"
+      - "\\bfacilitating\\s+mechanized\\b"
+      - "\\beligible\\s+for\\s+mechanized\\b"
+      - "\\bharvest(?:ing)?\\s+(?:are\\s+)?done\\s+by\\s+machine\\b"
+
+  # 11. Cane Age Analysis
+  cane_age_analysis:
+    domain: "cane_crushing"
+    intent: "CANE_AGE_ANALYSIS"
+    metric: "CANE_CRUSHING"
+    table_id: "mis_cms_weighment"
+    semantic_patterns:
+      - "\\bcane\\s+age\\b"
+      - "\\bage\\s+of\\s+cane\\b"
+      - "\\bcrop\\s+age\\b"
+      - "\\bage\\s+of\\s+crop\\b"
+      - "\\baverage\\s+age\\s+of\\s+cane\\b"
+      - "\\bvarious\\s+ages\\b"
+      - "\\bage\\s+slabs?\\b"
+      - "\\bhow\\s+(?:they|do\\s+we)\\s+calculate\\s+the\\s+age\\b"
+      - "\\bplots?\\s+grouped\\s+by\\s+age\\b"
+
+  # 12. Farmer Holding Classification (Small, Medium, Large Ryots & Drip)
+  farmer_holding_classification:
+    domain: "cane_registration"
+    intent: "FARMER_HOLDING_CLASSIFICATION"
+    metric: "AREA"
+    table_id: "mis_cms_registration"
+    semantic_patterns:
+      - "\\b(?:small|medium|large)\\s+ryots?\\b"
+      - "\\b(?:small|medium|large)\\s+farmers?\\b"
+      - "\\bdrip\\s+facility\\b"
+      - "\\bdrips?\\s+in\\s+their\\s+fields\\b"
+      - "\\bdrip\\s+irrigation\\b"
+      - "\\bholding\\s+size\\b"
+      - "\\blandholding\\b"
+
+  # 13. Plant vs Ratoon Breakup
+  plant_ratoon_analysis:
+    domain: "cane_registration"
+    intent: "PLANT_RATOON_ANALYSIS"
+    metric: "AREA"
+    table_id: "mis_cms_registration"
+    semantic_patterns:
+      - "\\bplant\\s+(?:vs|and|versus)\\s+ratoon\\b"
+      - "\\bfresh\\s+planting\\s+versus\\s+ratoon\\b"
+      - "\\bplant\\s+ratoon\\s+breakup\\b"
+      - "\\bratoon\\s+breakup\\b"
+      - "\\bwhat\\s+is\\s+ratoon\\b"
+      - "\\bwhat\\s+is\\s+plant\\s+cane\\b"
+      - "\\bratoon\\s+1\\b"
+
+  # 14. Plotwise Supply & Cane Yield
+  plotwise_supply:
+    domain: "plotwise_supply"
+    intent: "YIELD"
+    metric: "AVERAGE_YIELD"
+    table_id: "mis_cms_plotwise_supply"
+    semantic_patterns:
+      - "\\b(?:average\\s+)?yield\\b"
+      - "\\btonnes?\\s+per\\s+acre\\b"
+      - "\\bt/acre\\b"
+      - "\\byield\\s+slab\\b"
+      - "\\bhigh\\s+yield\\b"
+      - "\\bconsistently\\s+high\\s+yield\\b"
+      - "\\bplotwise\\b"
+      - "\\bplot\\s+yield\\b"
+      - "\\bsectionwise\\s+figures\\b"
+      - "\\bcane\\s+supplied[- ]extent[- ](?:avg\\s+)?yield\\b"
+      - "\\bmore\\s+than\\s+40t\\b"
+      - "\\b40\\s+tonnes?\\s+per\\s+acre\\b"
+      - "\\bextent\\s+and\\s+yield\\b"
+
+  # 15. Administrative Hierarchy Exploration
+  administrative_hierarchy:
+    domain: "calendar_seasons_master"
+    intent: "ADMINISTRATIVE_HIERARCHY"
+    metric: null
+    table_id: "mis_cms_registration"
+    semantic_patterns:
+      - "\\blist\\s+(?:down\\s+|out\\s+)?(?:all\\s+)?(?:the\\s+)?divisions?\\b"
+      - "\\bdivisions?\\s+in\\s+unit\\b"
+      - "\\bdivisions?\\s+under\\b"
+      - "\\boperational\\s+divisions?\\b"
+      - "\\bhow\\s+many\\s+divisions?\\b"
+      - "\\bdivision\\s+names?\\b"
+      - "\\blist\\s+(?:down\\s+|out\\s+)?(?:all\\s+)?(?:the\\s+)?units?\\b"
+      - "\\bhow\\s+many\\s+units?\\b"
+      - "\\bunits?\\s+(?:that\\s+)?available\\s+in\\s+the\\s+db\\b"
+      - "\\bvillages?\\s+in\\s+unit\\b"
+      - "\\bhow\\s+many\\s+villages\\b"
+      - "\\bnon[- ]performing\\s+villages\\b"
+      - "\\blist\\s+down\\s+the\\s+divisions\\b"
+
+  # 16. Calendar Seasons Master
+  calendar_seasons_master:
+    domain: "calendar_seasons_master"
+    intent: "CALENDAR_SEASONS_MASTER"
+    metric: null
+    table_id: "trn_date_mst"
+    semantic_patterns:
+      - "\\blist\\s+(?:out\\s+)?(?:the\\s+)?seasons?\\b"
+      - "\\bwhat\\s+seasons?\\s+are\\s+available\\b"
+      - "\\bseasons?\\s+in\\s+the\\s+db\\b"
+      - "\\bavailable\\s+seasons?\\b"
+      - "\\bcrop\\s+calendar\\b"
+
+  # 17. Parameter Master
+  parameter_master:
+    domain: "calendar_seasons_master"
+    intent: "PARAMETER_MASTER"
+    metric: null
+    table_id: "mis_cms_parameterm"
+    semantic_patterns:
+      - "\\bparameter\\s+uid\\b"
+      - "\\bparameterm\\b"
+      - "\\bsystem\\s+parameters?\\b"
+
+  # 18. Business Knowledge Definitions
+  business_knowledge:
+    domain: "business_knowledge"
+    intent: "BUSINESS_KNOWLEDGE"
+    metric: null
+    table_id: null
+    semantic_patterns:
+      - "\\bfinancial\\s+year\\s+followed\\b"
+      - "\\bwhat\\s+is\\s+(?:the\\s+)?financial\\s+year\\b"
+      - "\\bwhat\\s+is\\s+(?:snr|sga|mod)\\b"
+      - "\\btell\\s+me\\s+about\\s+sakthi\\s+sugars\\b"
+      - "\\btell\\s+me\\s+bout\\s+sakthi\\s+sugars\\b"
+      - "\\bwhat\\s+is\\s+sakthi\\s+sugars\\b"
+      - "\\babout\\s+sakt[hi]+\\s+sugars\\b"
+      - "^\\s*sakt[hi]+\\s+sugars\\??\\s*$"
+
+  # 19. Cane Crushing Operations
+  cane_crushing:
+    domain: "cane_crushing"
+    intent: "CANE_CRUSHING"
+    metric: "CANE_CRUSHING"
+    table_id: "mis_cms_weighment"
+    semantic_patterns:
+      - "\\b(?:cane\\s+)?crush(?:ing|ed|es)?\\b"
+      - "\\bweighment\\b"
+      - "\\bweighbridge\\b"
+      - "\\bcane\\s+processed\\b"
+      - "\\bfactory\\s+crushing\\b"
+      - "\\bcrushing\\s+performance\\b"
+      - "\\bfactory\\s+perform(?:ance)?\\b"
+      - "\\bmill\\s+perform(?:ance)?\\b"
+      - "\\bsugar\\s+production\\b"
+      - "\\bsugar\\s+produced\\b"
+      - "\\bproduction\\s+in\\s+\\d{4}\\b"
+      - "\\btotal\\s+production\\b"
+      - "\\bhow\\s+much\\s+cane\\s+did\\s+(?:snr|sga|mod)\\s+crush\\b"
+
+  # 20. Cane Supply & Weighment Receipts
+  cane_supply:
+    domain: "cane_supply"
+    intent: "CANE_SUPPLY"
+    metric: "CANE_SUPPLY"
+    table_id: "mis_cms_weighment"
+    semantic_patterns:
+      - "\\bcane\\s+suppl(?:y|ied|ies)\\b"
+      - "\\bcane\\s+receipt\\b"
+      - "\\bcane\\s+received\\b"
+      - "\\bcane\\s+deliver(?:y|ies|ed)\\b"
+      - "\\bnet\\s+weight\\b"
+      - "\\bgross\\s+weight\\b"
+      - "\\btare\\s+weight\\b"
+      - "\\bplottype\\b"
+      - "\\bsupply\\s+channel\\b"
+      - "\\b(?:registered|unregistered|broker|other\\s+mills|oth\\.mill)\\s+(?:cane|supply)\\b"
+      - "\\bsupplies\\s+the\\s+highest\\s+quantity\\b"
+      - "\\bwhich\\s+division\\s+supplies\\b"
+
+  # 21. Cane Registration & Cultivated Extent
+  cane_registration:
+    domain: "cane_registration"
+    intent: "REGISTRATION"
+    metric: "REGISTRATION"
+    table_id: "mis_cms_registration"
+    semantic_patterns:
+      - "\\bregistr(?:ation|ed)\\b"
+      - "\\bregistered\\s+farmers?\\b"
+      - "\\bfarmers?\\s+registered\\b"
+      - "\\bhow\\s+many\\s+farmers?\\s+are\\s+registered\\b"
+      - "\\bplanted\\s+area\\b"
+      - "\\bcultivated\\s+(?:area|extent|acreage)\\b"
+      - "\\bcane\\s+(?:extent|area|acreage)\\b"
+      - "\\bacres\\s+of\\s+sugar\\b"
+      - "\\bplanting\\s+agreements?\\b"
+      - "\\bhow\\s+many\\s+acres\\s+of\\s+sugar\\b"
+      - "\\bextent\\b"
+      - "\\bacreage\\b"
+      - "\\bryot\\s*number\\b"
+      - "\\bplot\\s*number\\b"
+
+  # 22. Transport & Harvest Logistics
+  transport_and_logistics:
+    domain: "transport_and_logistics"
+    intent: "TRANSPORT_LOGISTICS"
+    metric: "CANE_CRUSHING"
+    table_id: "mis_cms_weighment"
+    semantic_patterns:
+      - "\\btransport(?:ation)?\\b"
+      - "\\blogistics\\b"
+      - "\\bvehicles?\\b"
+      - "\\bvehtype\\b"
+      - "\\blorry\\b"
+      - "\\btractor\\b"
+      - "\\btipper\\b"
+      - "\\bcart\\b"
+      - "\\bdunlop\\b"
+      - "\\bdiesel(?:\\s+qty)?\\b"
+      - "\\bcutting\\s+rate\\b"
+      - "\\bcutting\\s+charges\\b"
+      - "\\btransport\\s+rate\\b"
+      - "\\btransport\\s+charges\\b"
+      - "\\blead\\s+distance\\b"
+      - "\\bhaulage\\b"
+      - "\\bburnt\\s+cane\\b"
+
+  # 23. Follow-up Query Refinement & Narrowing
+  follow_up_refinement:
+    domain: "follow_up"
+    intent: "FOLLOW_UP_REFINEMENT"
+    metric: null
+    table_id: null
+    semantic_patterns:
+      - "^\\s*(?:now\\s+show\\s+it\\s+)?by\\s+division\\.?\\s*$"
+      - "^\\s*division\\s+wise\\.?\\s*$"
+      - "^\\s*give\\s+it\\s+in\\s+division\\s*wise\\.?\\s*$"
+      - "^\\s*(?:i\\s+need\\s+)?unit\\s+[124]\\s+(?:alone)?\\.?\\s*$"
+      - "^\\s*give\\s+it\\s+in\\s+unit\\s*wise\\.?\\s*$"
+      - "^\\s*provide\\s+it\\s+in\\s+unit\\s*wise\\.?\\s*$"
+      - "^\\s*unit[- ]wise\\s+breakdown\\.?\\s*$"
+      - "^\\s*compare\\s+(?:that\\s+)?with\\s+\\d{4}\\.?\\s*$"
+      - "^\\s*what\\s+about\\s+[a-z]+\\??\\s*$"
+      - "^\\s*all\\s+divisions\\.?\\s*$"
+      - "^\\s*all\\s+units\\.?\\s*$"
+      - "^\\s*all\\s+seasons\\.?\\s*$"
+      - "^\\s*all\\s+available\\s+years\\.?\\s*$"
+      - "^\\s*unit\\s+[1234]\\s*[-–—]\\s*[a-z]+\\s*$"
+      - "^\\s*i\\s+am\\s+asking\\s+for\\s+only\\s+unit\\s+[1234]\\s*$"
+      - "^\\s*just\\s+give\\s+only\\s+for\\s+unit\\s+[1234]\\s*$"
+      - "^\\s*why\\s+are\\s+you\\s+missing\\s+the\\s+unit\\s*\\?*\\s*$"
+      - "^\\s*provide\\s+the\\s+same\\s+(?:data\\s+)?by\\s+unit\\.?\\s*$"
+      - "^\\s*give\\s+the\\s+value\\s+in\\s+percentage\\.?\\s*$"
+      - "^\\s*(?:from\\s+)?\\d{4}\\s+to\\s+\\d{4}\\.?\\s*$"
+      - "^\\s*compare\\s+this\\s+across\\s+all\\s+seasons\\.?\\s*$"
+      - "^\\s*compare\\s+previous\\s+season\\.?\\s*$"
+
+# Ambiguity Detection Rules
+ambiguity_rules:
+  yield_ambiguity:
+    domain: "plotwise_supply"
+    intent: "AVERAGE_YIELD"
+    metric: "AVERAGE_YIELD"
+    confidence: 0.88
+    action: "CLARIFY"
+    trigger_patterns:
+      - "\\b(?:average\\s+)?yield\\b"
+    missing_context:
+      - "period"
+    required_context:
+      - "period"
+    clarification: "Which period or breakdown would you like to use for the yield analysis?"
+
+  farmer_history_ambiguity:
+    domain: "farmer_history"
+    intent: "FARMER_HISTORY"
+    metric: "FARMER_HISTORY"
+    confidence: 0.93
+    action: "CLARIFY"
+    trigger_patterns:
+      - "\\b(?:farmer|ryot|grower)\\s+history\\b"
+      - "\\bplot\\s+history\\b"
+    missing_context:
+      - "farmer_identifier"
+    required_context:
+      - "farmer_identifier"
+    clarification: "Please provide the farmer number (Ryot No) or farmer name to view the history."
