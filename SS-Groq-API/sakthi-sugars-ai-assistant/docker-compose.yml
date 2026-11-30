@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
     command:
       - "http"
-      - "--domain=${NGROK_DOMAIN}"
+      - "--url=https://${NGROK_DOMAIN}"
       - "backend:8007"
     environment:
       - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
