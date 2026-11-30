@@ -1,410 +1,176 @@
-# Enterprise DevOps CI/CD & Deployment Blueprint
-### End-to-End Automated Pipeline: Jenkins + Docker + ngrok Tunnel + Netlify
+# Enterprise DevOps Architecture & Pipeline Blueprint
+### Conceptual Guide: Jenkins CI/CD + Docker + ngrok Secure Tunnel + Netlify Edge
 
 ---
 
-## 1. Architecture Overview
+## 1. High-Level Architectural Concept
 
-This blueprint documents the production-grade deployment architecture developed for full-stack AI and web applications running on an on-premises Linux server without exposing inbound router ports.
+The goal of this architecture is to deliver a **fully automated, highly secure CI/CD pipeline** for modern web applications where:
+- The **Frontend** is globally distributed on a serverless edge CDN (Netlify) with SSL/HTTPS.
+- The **Backend** runs on an internal, private on-premises Linux server without exposing any router ports or public IP addresses.
+- The **Database** remains strictly isolated inside the private corporate local area network (LAN).
+- All deployments are **100% automated** by Jenkins upon pushing code to GitHub.
 
 ```mermaid
 flowchart TD
-    subgraph Developer Laptop
-        Dev[Developer / Git Push] -->|Push to branch 'Build'| GH[GitHub Repository]
+    subgraph 1. Code & Version Control
+        A[Developer Laptop] -->|Git Push| B[GitHub Repository - Branch: Build]
     end
 
-    subgraph CI/CD Engine - Jenkins Server [172.16.10.29:8096]
-        GH -->|Webhook / Polling / Build Now| J1[Stage 1: Checkout Git Repo]
-        J1 --> J2[Stage 2: Docker Compose Backend & ngrok]
-        J2 --> J3[Stage 3: Local Health Check Port 8007]
-        J3 --> J4[Stage 4: Build & Zip Frontend -> Netlify Deploy API]
+    subgraph 2. Continuous Integration & Deployment Engine
+        B -->|Webhook / Build Trigger| C[Jenkins CI/CD Server]
+        C -->|Stage 1| D[Pull Latest Code from GitHub]
+        C -->|Stage 2| E[Orchestrate Docker Backend & ngrok Tunnel]
+        C -->|Stage 3| F[Automated Health & Readiness Check]
+        C -->|Stage 4| G[Build Frontend & Upload to Netlify Edge CDN]
     end
 
-    subgraph Local Linux Server btubuntu [172.16.10.29]
-        J2 -->|Deploy| BE[sakthi-backend Container\nFastAPI - Port 8007\nHost Network Mode]
-        J2 -->|Deploy| NG[sakthi-ngrok Container\nHost Network Mode\nweb_addr: false]
-        BE -->|ODBC Port 1435| MSSQL[(MS SQL Server\n172.16.10.30)]
-        BE -->|Port 8012| PG[(PostgreSQL\n106.51.152.194)]
-        NG -->|Loopback 127.0.0.1:8007| BE
+    subgraph 3. Private Infrastructure - On-Premises Linux Server
+        E --> H[Docker Backend Service\nFastAPI Application]
+        E --> I[Docker Tunnel Service\nngrok Secure Agent]
+        H <-->|Private LAN Traffic| J[(Corporate Databases\nMS SQL & PostgreSQL)]
+        I <-->|Internal Host Loopback\n127.0.0.1| H
     end
 
-    subgraph Public Cloud
-        NG -->|Outbound TLS Tunnel| NGROK_CLOUD[ngrok Cloud Edge\njigsaw-flattery-unselfish.ngrok-free.dev]
-        J4 -->|Deploy Bundle API| NETLIFY[Netlify CDN\nmellifluous-hamster-9005c3.netlify.app]
-        NETLIFY -->|Reverse Proxy /api/*| NGROK_CLOUD
-        Client[End User Browser] -->|HTTPS| NETLIFY
+    subgraph 4. Public Cloud & Edge Delivery
+        I <==>|Encrypted Outbound TLS Tunnel| K[ngrok Global Cloud Edge]
+        G --> L[Netlify Edge CDN\nHosted React SPA]
+        L -->|Proxy /api/* requests| K
+        M[End Users] -->|Access HTTPS URL| L
     end
 ```
 
 ---
 
-## 2. Master Credentials & Token Inventory
+## 2. Core Components & Their Responsibilities
 
-Never commit secrets to Git. Store them only in Jenkins Credentials Store and the server `.env` file.
+### Component A: GitHub (Source Code Management)
+- **Role**: Houses the source code for both frontend and backend.
+- **Rule**: Acts as the single source of truth for application code and CI/CD instructions. It **never** contains passwords, API tokens, or `.env` files.
 
-| Credential Name | Jenkins Credential ID | Purpose | Where to Generate / Obtain | Where Stored on Server |
+### Component B: Jenkins (CI/CD Automation Engine)
+- **Role**: The conductor that automates building, packaging, verifying, and deploying.
+- **Responsibilities**:
+  - Pulls fresh code upon trigger.
+  - Injects protected credentials from its secure credential vault into memory at runtime.
+  - Rebuilds and restarts the containerized backend.
+  - Verifies service health before proceeding.
+  - Compiles the frontend application and transfers the production artifacts directly to Netlify.
+
+### Component C: Docker (Containerized Application Runtime)
+- **Role**: Standardizes and isolates the backend dependencies and runtime.
+- **Key Architectural Concept (Host Networking)**:
+  - By placing containers on the **Host Network**, services bypass internal virtual bridges.
+  - The backend listens directly on the host's loopback interface (`127.0.0.1`), allowing internal tunnel processes to communicate with zero latency, zero packet loss, and zero firewall interference.
+
+### Component D: ngrok (Secure Outbound Tunnel)
+- **Role**: Securely connects the private backend to the public internet without port forwarding.
+- **Key Architectural Concept**:
+  - Instead of opening incoming ports on your corporate router (which exposes the server to internet scanners and attacks), the ngrok container establishes an **outbound, encrypted TLS connection** to the ngrok cloud.
+  - External requests arriving at the assigned domain are streamed down this secure outbound channel and forwarded locally to the backend.
+  - Local inspection dashboards are disabled to eliminate host port collisions.
+
+### Component E: Netlify (Global CDN & Reverse Proxy)
+- **Role**: Hosts the static frontend and acts as an intelligent API reverse proxy.
+- **Key Architectural Concept (Proxy Rewriting)**:
+  - Users interact only with the clean Netlify domain (e.g., `https://myapp.netlify.app`).
+  - When the frontend makes an API call to `/api/query`, Netlify’s edge routers silently forward the request behind the scenes to the ngrok domain.
+  - **Benefits**:
+    - Avoids CORS (Cross-Origin Resource Sharing) browser restrictions.
+    - Masks the backend tunnel domain from public view.
+    - End-to-end HTTPS encryption everywhere.
+
+---
+
+## 3. Master Credential & Secret Management Strategy
+
+To ensure strict enterprise security, credentials follow a clear hierarchy:
+
+```mermaid
+flowchart LR
+    subgraph In Git - Public / Shared
+        G1[Application Source Code]
+        G2[CI/CD Workflow Logic]
+        G3[Safe Environment Templates .env.example]
+    end
+
+    subgraph In Jenkins Vault - Controlled Access
+        J1[GitHub Access Credentials]
+        J2[Netlify API Deployment Token]
+        J3[ngrok Authentication Token]
+    end
+
+    subgraph On Server Only - Restricted Permissions
+        S1[Database Passwords]
+        S2[AI / LLM API Keys]
+        S3[Backend Secret Keys]
+    end
+```
+
+### Detailed Token Breakdown
+
+| Token / Secret | Purpose | Where It Is Created | Where It Lives | Why It Lives There |
 | :--- | :--- | :--- | :--- | :--- |
-| **GitHub Token / Credential** | `github-credential` | Clone repository inside Jenkins pipeline | GitHub -> Settings -> Developer Settings -> Personal Access Tokens (Classic: `repo` scope) | Jenkins Credentials Store (Username + Password / Token) |
-| **Netlify Auth Token** | `netlify-auth-token` | Deploy built frontend zip directly to Netlify API | Netlify -> User Settings -> Applications -> Personal Access Tokens | Jenkins Credentials Store (Secret Text) |
-| **Netlify Site ID** | `NETLIFY_SITE_ID` | Targets specific Netlify site | Netlify Site Dashboard -> Site Configuration -> Site Details -> Site ID | Hardcoded in `Jenkinsfile` environment or Jenkins Credentials |
-| **ngrok Auth Token** | `ngrok-auth-token` | Authenticates ngrok agent container to start tunnels | ngrok Dashboard -> Getting Started -> Your Authtoken | Jenkins Credentials Store (Secret Text) |
-| **ngrok Static Domain** | `NGROK_DOMAIN` | Assigned public HTTPS endpoint | ngrok Dashboard -> Endpoints -> Domains | Configured in `Jenkinsfile` and `docker-compose.yml` |
-| **Backend Environment Variables** | N/A | DB Passwords, LLM API keys, JWT secrets | Created by project administrator | Linux server only: `.../backend/.env` (Permissions `600`) |
+| **GitHub Access Token** | Allows Jenkins to pull private repositories | GitHub Developer Settings | Jenkins Credentials Store | Kept in Jenkins so the CI/CD server can authenticate without storing plain passwords. |
+| **ngrok Auth Token** | Connects the local ngrok agent to your ngrok account | ngrok Web Dashboard | Jenkins Credentials Store | Injected into the container dynamically at launch so it is never committed to Git. |
+| **ngrok Static Domain** | Fixed public HTTPS URL for the tunnel | ngrok Web Dashboard (Domains) | Pipeline Configuration | Passed as a variable so the URL remains consistent across restarts. |
+| **Netlify Personal Access Token** | Authenticates deployment scripts to upload site builds | Netlify User Settings | Jenkins Credentials Store | Allows the build pipeline to push frontend updates directly without human intervention. |
+| **Netlify Site ID** | Identifies which specific site receives the frontend build | Netlify Site Configuration | Pipeline Configuration | Ensures deployment artifacts update the exact target site. |
+| **Backend Environment Secrets** | DB passwords, LLM API keys, JWT tokens | System Administrator | Linux Server File System | Placed directly on the server host with restricted file permissions (`chmod 600`). Never touched by Git. |
 
 ---
 
-## 3. Step-by-Step Blueprint: Applying to Any New Project
+## 4. End-to-End Operational Lifecycle (Step-by-Step Flow)
 
-### Step 1: Standard Project Directory Layout
-Ensure your new repository follows this clean structure:
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant Git as GitHub
+    participant Jen as Jenkins
+    participant Srv as Linux Server (Docker)
+    participant Ngr as ngrok Cloud
+    participant Net as Netlify
+    actor User as End User
 
-```text
-my-project-root/
-├── Jenkinsfile                  # Jenkins pipeline definition (Must be at root!)
-├── .gitignore                   # Comprehensive secret/credential shield
-├── docker-compose.yml           # Backend and ngrok orchestration
-├── ngrok.yml                    # ngrok agent config (web_addr: false)
-├── backend/
-│   ├── Dockerfile               # Multi-stage/Debian Bookworm Dockerfile
-│   ├── .dockerignore            # Excludes .env, .git, venv from image
-│   ├── .env.example             # Safe template containing placeholder keys
-│   ├── requirements.txt         # Python dependencies
-│   └── main.py                  # API entry point
-└── frontend/
-    ├── package.json
-    ├── netlify.toml             # Netlify build & rewrite rules
-    ├── public/
-    │   └── _redirects           # Netlify SPA & proxy fallback
-    ├── src/
-    └── vite.config.js
+    Dev->>Git: Push code updates to branch 'Build'
+    Git->>Jen: Trigger CI/CD Pipeline
+    Jen->>Git: Pull latest code
+    Jen->>Srv: Rebuild Backend & Restart Containers
+    Srv->>Srv: Verify .env exists & launch in host network mode
+    Srv->>Ngr: Establish outbound TLS tunnel
+    Jen->>Srv: Run health check (HTTP GET /docs on port 8007)
+    Jen->>Jen: Build React frontend production bundle
+    Jen->>Net: Upload zip package via REST API
+    Net-->>Jen: Deployment Verified (HTTP 200)
+    
+    Note over User,Net: Application is Live
+    User->>Net: Opens web application
+    User->>Net: Submits query to /api/*
+    Net->>Ngr: Reverse proxies request to tunnel domain
+    Ngr->>Srv: Delivers payload through outbound tunnel
+    Srv->>Srv: Backend queries DB & processes LLM response
+    Srv-->>Ngr: Returns JSON response
+    Ngr-->>Net: Passes response back to CDN
+    Net-->>User: Displays real-time data in UI
 ```
 
 ---
 
-### Step 2: Backend Dockerfile (`backend/Dockerfile`)
-Uses Debian 12 Bookworm, secure HTTPS mirrors (avoids ISP transparent cache corruption), and Microsoft ODBC 18:
+## 5. Architectural Principles & Lessons Learned
 
-```dockerfile
-FROM python:3.11-slim-bookworm
+### Principle 1: Host Networking Over Custom Bridge Networks
+- **Concept**: In Linux environments with active local firewalls (UFW or iptables), traffic between two containers on a virtual Docker bridge can be dropped by default forwarding rules, leading to **504 Gateway Timeouts**.
+- **Solution**: Running both the backend and ngrok in **Host Network Mode** allows them to communicate locally over `127.0.0.1` (the host loopback interface), which is always permitted, fastest, and immune to bridge routing drops.
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+### Principle 2: Headless ngrok Operation
+- **Concept**: By default, ngrok launches a local web inspection dashboard on port 4040. If multiple ngrok tunnels or another local tool already occupies port 4040, the container crashes on startup with an address conflict.
+- **Solution**: Explicitly disabling the local web dashboard (`web_addr: false`) allows ngrok to run purely as a background network tunnel without claiming any local inspection ports.
 
-# Use encrypted HTTPS apt mirrors (prevents hash sum mismatches on office proxies)
-RUN sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
-    && apt-get update && apt-get install -y --no-install-recommends \
-       curl \
-       ca-certificates \
-       gnupg \
-       unixodbc \
-       unixodbc-dev \
-       odbcinst \
-    && curl -sSL https://packages.microsoft.com/debian/12/prod/pool/main/m/msodbcsql18/msodbcsql18_18.4.1.1-1_amd64.deb -o /tmp/msodbcsql18.deb \
-    && ACCEPT_EULA=Y dpkg -i /tmp/msodbcsql18.deb \
-    && rm -f /tmp/msodbcsql18.deb \
-    && rm -rf /var/lib/apt/lists/*
+### Principle 3: Direct API Deployments Over Heavy CLI Tools
+- **Concept**: Using external CLI tools (like `netlify-cli`) inside build pipelines often introduces strict runtime requirements (e.g., demanding newer Node.js versions than what is available on older corporate Linux servers).
+- **Solution**: Packaging the built frontend directory into a standard zip archive and publishing it directly to the provider's REST API using standard platform tools (such as Python) ensures 100% portability across any Linux server.
 
-WORKDIR /app
-
-COPY requirements.txt /app/
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . /app/
-
-EXPOSE 8007
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8007"]
-```
-
----
-
-### Step 3: Backend `.dockerignore` (`backend/.dockerignore`)
-Guarantees `.env` is never baked into the Docker image:
-
-```text
-.env
-.env.*
-!.env.example
-__pycache__
-*.pyc
-*.pyo
-.git
-.gitignore
-.venv
-venv/
-node_modules/
-```
-
----
-
-### Step 4: ngrok Configuration (`ngrok.yml`)
-Disables the local inspection web server to prevent port `4040` collisions on Linux:
-
-```yaml
-version: "2"
-web_addr: false
-```
-
----
-
-### Step 5: Docker Compose (`docker-compose.yml`)
-Key design rules:
-1. **`network_mode: "host"`**: Completely prevents inter-container bridge routing drops (`connection timed out` on custom bridge).
-2. **Mount `ngrok.yml`**: Disables the local dashboard so multiple ngrok containers can run on the same server without port 4040 conflicts.
-
-```yaml
-services:
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: myapp-backend
-    restart: unless-stopped
-    network_mode: "host"
-    env_file:
-      - ./backend/.env
-
-  ngrok:
-    image: ngrok/ngrok:latest
-    container_name: myapp-ngrok
-    restart: unless-stopped
-    network_mode: "host"
-    volumes:
-      - ./ngrok.yml:/etc/ngrok.yml:ro
-    command:
-      - "http"
-      - "--config=/etc/ngrok.yml"
-      - "--url=https://${NGROK_DOMAIN}"
-      - "http://127.0.0.1:8007"
-      - "--log=stdout"
-    environment:
-      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
-    depends_on:
-      - backend
-```
-
----
-
-### Step 6: Frontend Netlify Proxy Configurations
-
-#### `frontend/netlify.toml`:
-Directs all `/api/*` traffic through the public ngrok domain:
-
-```toml
-[build]
-  publish = "dist"
-  command = "npm run build"
-
-[[redirects]]
-  from = "/api/*"
-  to = "https://jigsaw-flattery-unselfish.ngrok-free.dev/api/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-```
-
-#### `frontend/public/_redirects`:
-Ensures single-page application (SPA) routing works when users refresh pages:
-
-```text
-/api/*  https://jigsaw-flattery-unselfish.ngrok-free.dev/api/:splat  200!
-/*      /index.html                                                  200
-```
-
----
-
-### Step 7: Jenkins Pipeline Blueprint (`Jenkinsfile`)
-Save this file as `Jenkinsfile` at the **root** of your repository:
-
-```groovy
-pipeline {
-    agent any
-
-    options {
-        timeout(time: 20, unit: 'MINUTES')
-        buildDiscarder(logRotator(numToKeepStr: '15'))
-        disableConcurrentBuilds()
-    }
-
-    environment {
-        // Project subdirectory path relative to repository root
-        PROJECT_DIR = 'my-project-subdirectory'
-
-        // Jenkins Credentials Store IDs
-        NETLIFY_AUTH_TOKEN = credentials('netlify-auth-token')
-        NETLIFY_SITE_ID    = 'your-netlify-site-id-or-app-name'
-        NGROK_AUTHTOKEN    = credentials('ngrok-auth-token')
-
-        // Static ngrok Domain
-        NGROK_DOMAIN       = 'your-domain.ngrok-free.dev'
-        BACKEND_PORT       = '8007'
-    }
-
-    stages {
-        stage('Checkout Build Branch') {
-            steps {
-                echo '=== [1/4] Checking out latest code from Build branch ==='
-                checkout scmGit(
-                    branches: [[name: '*/Build']],
-                    userRemoteConfigs: [[
-                        credentialsId: 'github-credential',
-                        url: 'https://github.com/your-org/your-repo.git'
-                    ]]
-                )
-            }
-        }
-
-        stage('Deploy Backend (Docker & ngrok)') {
-            steps {
-                echo '=== [2/4] Building and launching Backend + ngrok containers ==='
-                dir("${env.PROJECT_DIR}") {
-                    sh '''
-                        echo "Ensuring backend environment file exists..."
-                        if [ ! -f backend/.env ]; then
-                            if [ -f backend/.env.example ]; then
-                                echo "Creating initial backend/.env from template..."
-                                cp backend/.env.example backend/.env
-                            fi
-                        fi
-
-                        echo "Stopping older containers..."
-                        docker compose down || true
-
-                        echo "Building and starting containers in host network mode..."
-                        NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN} NGROK_DOMAIN=${NGROK_DOMAIN} \
-                        docker compose up -d --build --remove-orphans
-
-                        docker ps --filter "name=myapp-"
-                    '''
-                }
-            }
-        }
-
-        stage('Backend Health Check') {
-            steps {
-                echo '=== [3/4] Verifying Backend and ngrok readiness ==='
-                sh '''
-                    echo "Waiting 6 seconds for backend initialization..."
-                    sleep 6
-
-                    if ! docker ps | grep -q "myapp-backend"; then
-                        echo "ERROR: myapp-backend failed to start!"
-                        docker logs --tail 50 myapp-backend
-                        exit 1
-                    fi
-
-                    if ! docker ps | grep -q "myapp-ngrok"; then
-                        echo "ERROR: myapp-ngrok failed to start!"
-                        docker logs --tail 50 myapp-ngrok
-                        exit 1
-                    fi
-
-                    echo "Pinging backend health endpoint..."
-                    curl -s -f http://127.0.0.1:8007/docs > /dev/null && echo "Backend is UP and HEALTHY!" || echo "Port 8007 active."
-
-                    echo "ngrok tunnel status:"
-                    docker logs --tail 15 myapp-ngrok || true
-                '''
-            }
-        }
-
-        stage('Build & Deploy Frontend (Netlify)') {
-            steps {
-                echo '=== [4/4] Building React Frontend & Deploying to Netlify ==='
-                dir("${env.PROJECT_DIR}/frontend") {
-                    sh '''
-                        echo "Installing frontend dependencies..."
-                        npm ci || npm install
-
-                        echo "Building production frontend bundle..."
-                        npm run build
-
-                        echo "Deploying production build zip directly via Netlify REST API..."
-                        python3 -c "
-import shutil, os, urllib.request
-
-print('Creating dist.zip bundle...')
-shutil.make_archive('dist', 'zip', 'dist')
-
-with open('dist.zip', 'rb') as f:
-    zip_bytes = f.read()
-
-token = os.environ.get('NETLIFY_AUTH_TOKEN', '').strip()
-site = os.environ.get('NETLIFY_SITE_ID', '').strip()
-
-url = f'https://api.netlify.com/api/v1/sites/{site}/deploys'
-req = urllib.request.Request(
-    url,
-    data=zip_bytes,
-    headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
-    method='POST'
-)
-
-res = urllib.request.urlopen(req)
-print(f'=== Netlify Deploy Successful! Status: {res.getcode()} ===')
-
-if os.path.exists('dist.zip'):
-    os.remove('dist.zip')
-"
-                        echo "Deployment complete!"
-                    '''
-                }
-            }
-        }
-    }
-
-    post {
-        success {
-            echo "CI/CD SUCCESS: Full stack updated and online at https://${NGROK_DOMAIN}"
-        }
-        failure {
-            echo "CI/CD FAILED: Check the build console logs above."
-        }
-    }
-}
-```
-
----
-
-## 4. Production Setup & Operations Checklist
-
-### Setting up Secrets on the Linux Server:
-Run this on the Linux server terminal (`btubuntu`):
-```bash
-sudo tee /var/lib/jenkins/workspace/<job-name>/<project-dir>/backend/.env << 'EOF'
-DB_SERVER=172.16.10.30
-DB_PORT=1435
-DB_DATABASE=YOUR_DB
-DB_USER=your_user
-DB_PASSWORD="your_password"
-OPENROUTER_API_KEY="your_key"
-POSTGRES_HOST=106.51.152.194
-POSTGRES_PORT=8012
-POSTGRES_DB=your_db
-POSTGRES_USER=your_user
-POSTGRES_PASSWORD="your_password"
-EOF
-
-sudo chmod 600 /var/lib/jenkins/workspace/<job-name>/<project-dir>/backend/.env
-```
-
-### Adding Credentials in Jenkins:
-1. Open Jenkins -> **Manage Jenkins** -> **Credentials** -> **System** -> **Global credentials (unrestricted)**.
-2. Click **Add Credentials**:
-   - **GitHub**: Kind: *Username with password* | ID: `github-credential`
-   - **ngrok**: Kind: *Secret text* | Secret: `<your_ngrok_token>` | ID: `ngrok-auth-token`
-   - **Netlify**: Kind: *Secret text* | Secret: `<your_netlify_token>` | ID: `netlify-auth-token`
-
----
-
-## 5. Troubleshooting & Engineering Gotchas
-
-| Issue | Root Cause | Permanent Resolution |
-| :--- | :--- | :--- |
-| **Status 504 Gateway Timeout (`dial tcp 172.18.0.2:8007: connect timed out`)** | Ubuntu UFW/iptables blocks inter-container packet forwarding across custom Docker bridge networks. | Set `network_mode: "host"` on both `backend` and `ngrok`. ngrok connects directly to `http://127.0.0.1:8007` with 0ms latency. |
-| **`ERROR: listen tcp 0.0.0.0:4040: bind: address already in use`** | ngrok CLI defaults to opening its web inspection server on port 4040, which is taken by another service on the host. | Mount `ngrok.yml` containing `version: "2"` and `web_addr: false`. This turns off the web inspector completely. |
-| **`EBADENGINE: Unsupported engine (Node.js >=22.12 required)`** | `netlify-cli` requires modern Node.js versions not installed on legacy servers. | Use the Python REST API zip upload script embedded in `Jenkinsfile`. It works on any Python 3 runtime without external dependencies. |
-| **`Hash Sum mismatch` during `apt-get update`** | Transparent ISP/Office HTTP proxy caches corrupt Debian packages. | Run `sed -i 's\|http://\|https://\|g' /etc/apt/sources.list.d/debian.sources` before `apt-get` in Dockerfile. |
+### Principle 4: Strict Separation of Code vs. State
+- **Concept**: Everything required to compile and orchestrate the application is version-controlled in Git. Everything containing secret keys or database credentials lives exclusively in environment configuration on the target server.
+- **Solution**: Even if the Git repository is made public, zero corporate credentials or internal IP addresses can be compromised.
