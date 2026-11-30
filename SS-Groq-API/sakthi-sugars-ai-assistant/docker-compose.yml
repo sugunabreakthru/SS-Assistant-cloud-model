@@ -32,7 +32,6 @@ services:
     command:
       - "http"
       - "--url=https://${NGROK_DOMAIN}"
-      - "--web-addr=127.0.0.1:4042"
       - "http://127.0.0.1:8007"
       - "--log=stdout"
     environment:
