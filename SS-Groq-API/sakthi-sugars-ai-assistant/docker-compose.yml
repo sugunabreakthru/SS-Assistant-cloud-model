@@ -5,8 +5,6 @@
 #   2. Secure ngrok Tunnel (Port 8007 -> Public HTTPS URL)
 # ==============================================================================
 
-version: '3.8'
-
 services:
   # ----------------------------------------------------------------------------
   # 1. FastAPI Backend Service (Python 3.11 + Microsoft ODBC 18)
@@ -42,9 +40,6 @@ services:
       - "backend:8007"
     environment:
       - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
-    ports:
-      # Web Inspect UI (accessible locally on the Linux server)
-      - "4040:4040"
     depends_on:
       - backend
     networks:
