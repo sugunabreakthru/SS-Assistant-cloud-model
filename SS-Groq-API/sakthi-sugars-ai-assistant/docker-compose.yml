@@ -23,14 +23,18 @@ services:
   # 2. Secure ngrok Public Tunnel
   # Securely exposes the backend port 8007 to the public internet.
   # Host network mode connects directly to 127.0.0.1:8007 with zero bridge timeouts.
+  # Disables local web inspector to prevent port 4040 collisions on host.
   # ----------------------------------------------------------------------------
   ngrok:
     image: ngrok/ngrok:latest
     container_name: sakthi-ngrok
     restart: unless-stopped
     network_mode: "host"
+    volumes:
+      - ./ngrok.yml:/etc/ngrok.yml:ro
     command:
       - "http"
+      - "--config=/etc/ngrok.yml"
       - "--url=https://${NGROK_DOMAIN}"
       - "http://127.0.0.1:8007"
       - "--log=stdout"
