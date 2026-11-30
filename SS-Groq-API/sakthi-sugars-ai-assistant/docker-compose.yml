@@ -15,39 +15,27 @@ services:
       dockerfile: Dockerfile
     container_name: sakthi-backend
     restart: unless-stopped
-    ports:
-      - "8007:8007"
+    network_mode: "host"
     env_file:
       - ./backend/.env
-    extra_hosts:
-      # Allows backend container to access host machine services (PostgreSQL, local DBs)
-      - "host.docker.internal:host-gateway"
-    networks:
-      - sakthi_network
 
   # ----------------------------------------------------------------------------
   # 2. Secure ngrok Public Tunnel
-  # Securely exposes the backend port 8007 to the public internet without opening router ports.
-  # Tokens and domains are passed dynamically via environment variables / Jenkins credentials.
+  # Securely exposes the backend port 8007 to the public internet.
+  # Host network mode connects directly to 127.0.0.1:8007 with zero bridge timeouts.
   # ----------------------------------------------------------------------------
   ngrok:
     image: ngrok/ngrok:latest
     container_name: sakthi-ngrok
     restart: unless-stopped
+    network_mode: "host"
     command:
       - "http"
       - "--url=https://${NGROK_DOMAIN}"
-      - "http://sakthi-backend:8007"
+      - "--web-addr=127.0.0.1:4042"
+      - "http://127.0.0.1:8007"
       - "--log=stdout"
-    ports:
-      - "4042:4040"
     environment:
       - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
     depends_on:
       - backend
-    networks:
-      - sakthi_network
-
-networks:
-  sakthi_network:
-    driver: bridge
