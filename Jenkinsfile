@@ -121,12 +121,15 @@ pipeline {
                         echo "Building production frontend bundle..."
                         npm run build
 
+                        echo "Linking Netlify site state..."
+                        mkdir -p .netlify
+                        echo "{\\"siteId\\": \\"${NETLIFY_SITE_ID}\\"}" > .netlify/state.json
+
                         echo "Deploying production build to Netlify..."
-                        npx --yes netlify-cli deploy \
-                            --prod \
-                            --dir=dist \
-                            --site=${NETLIFY_SITE_ID} \
-                            --auth=${NETLIFY_AUTH_TOKEN}
+                        export NETLIFY_AUTH_TOKEN="${NETLIFY_AUTH_TOKEN}"
+                        export NETLIFY_SITE_ID="${NETLIFY_SITE_ID}"
+
+                        npx --yes netlify deploy --prod --dir=dist
 
                         echo "Netlify deployment completed successfully!"
                     '''
