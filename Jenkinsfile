@@ -39,7 +39,7 @@ pipeline {
                 checkout scmGit(
                     branches: [[name: '*/Build']],
                     userRemoteConfigs: [[
-                        credentialsId: 'github-credentials',
+                        credentialsId: 'github-credential',
                         url: 'https://github.com/sugunabreakthru/SS-Assistant-cloud-model.git'
                     ]]
                 )
@@ -121,15 +121,25 @@ pipeline {
                         echo "Building production frontend bundle..."
                         npm run build
 
-                        echo "Linking Netlify site state..."
-                        mkdir -p .netlify
-                        echo "{\\"siteId\\": \\"${NETLIFY_SITE_ID}\\"}" > .netlify/state.json
+                        echo "Deploying production build directly to Netlify API..."
+                        python3 -c "import shutil; shutil.make_archive('dist', 'zip', 'dist')"
 
-                        echo "Deploying production build to Netlify..."
-                        export NETLIFY_AUTH_TOKEN="${NETLIFY_AUTH_TOKEN}"
-                        export NETLIFY_SITE_ID="${NETLIFY_SITE_ID}"
+                        DEPLOY_RESULT=$(curl -s -w "\nHTTP_STATUS:%{http_code}" -X POST \
+                            -H "Authorization: Bearer ${NETLIFY_AUTH_TOKEN}" \
+                            -H "Content-Type: application/zip" \
+                            --data-binary "@dist.zip" \
+                            "https://api.netlify.com/api/v1/sites/${NETLIFY_SITE_ID}/deploys")
 
-                        npx --yes netlify deploy --prod --dir=dist
+                        rm -f dist.zip
+
+                        HTTP_CODE=$(echo "$DEPLOY_RESULT" | tr -d '\r' | grep "HTTP_STATUS:" | cut -d':' -f2)
+                        echo "Netlify Deployment HTTP Response: $HTTP_CODE"
+
+                        if [ "$HTTP_CODE" -ne 200 ] && [ "$HTTP_CODE" -ne 201 ]; then
+                            echo "ERROR: Netlify Deploy failed with response:"
+                            echo "$DEPLOY_RESULT"
+                            exit 1
+                        fi
 
                         echo "Netlify deployment completed successfully!"
                     '''
