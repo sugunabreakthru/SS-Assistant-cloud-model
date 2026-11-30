@@ -22,7 +22,7 @@ pipeline {
         // Secure credentials retrieved from Jenkins Credentials Store
         // Set these in Jenkins: Manage Jenkins -> Credentials -> System -> Global credentials
         NETLIFY_AUTH_TOKEN = credentials('netlify-auth-token')
-        NETLIFY_SITE_ID    = '0f8f6594-e695-4ae6-9872-7e46cdc47987'
+        NETLIFY_SITE_ID    = 'mellifluous-hamster-9005c3.netlify.app'
         NGROK_AUTHTOKEN    = credentials('ngrok-auth-token')
 
         // Static ngrok domain
@@ -123,7 +123,7 @@ pipeline {
 
                         echo "Deploying production build directly to Netlify..."
                         python3 -c "
-import shutil, os, urllib.request
+import shutil, os, urllib.request, urllib.error
 
 print('Compressing dist directory...')
 shutil.make_archive('dist', 'zip', 'dist')
@@ -131,21 +131,35 @@ shutil.make_archive('dist', 'zip', 'dist')
 token = os.environ.get('NETLIFY_AUTH_TOKEN', '').strip()
 site_id = os.environ.get('NETLIFY_SITE_ID', '').strip()
 
-print(f'Deploying to Netlify site: {site_id}...')
 with open('dist.zip', 'rb') as f:
     zip_bytes = f.read()
 
-req = urllib.request.Request(
-    f'https://api.netlify.com/api/v1/sites/{site_id}/deploys',
-    data=zip_bytes,
-    headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
-    method='POST'
-)
+sites_to_try = [site_id, 'mellifluous-hamster-9005c3.netlify.app', '0f8f6594-e695-4ae6-9872-7e46cdc47987']
+deployed = False
 
-res = urllib.request.urlopen(req)
-print(f'Netlify API Deploy SUCCESS: HTTP {res.getcode()}')
+for target_site in sites_to_try:
+    try:
+        print(f'Deploying to Netlify endpoint: {target_site}...')
+        url = f'https://api.netlify.com/api/v1/sites/{target_site}/deploys'
+        req = urllib.request.Request(
+            url,
+            data=zip_bytes,
+            headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
+            method='POST'
+        )
+        res = urllib.request.urlopen(req)
+        print(f'Netlify API Deploy SUCCESS: HTTP {res.getcode()}')
+        deployed = True
+        break
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode('utf-8', errors='ignore')
+        print(f'Attempt for {target_site} returned {e.code}: {err_body}')
+
 if os.path.exists('dist.zip'):
     os.remove('dist.zip')
+
+if not deployed:
+    raise RuntimeError('Netlify deployment failed for all target identifiers')
 "
 
                         echo "Netlify deployment completed successfully!"
