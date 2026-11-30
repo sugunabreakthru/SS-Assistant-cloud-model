@@ -305,7 +305,10 @@ function AnalyticsView({ apiBaseUrl = API_BASE_URL, onRunPrompt }) {
 
         const resp = await fetch(`${baseUrl}/api/analytics/overview`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "1",
+          },
           body: JSON.stringify(body),
         });
         const payload = await resp.json();
@@ -330,7 +333,9 @@ function AnalyticsView({ apiBaseUrl = API_BASE_URL, onRunPrompt }) {
     setFiltersLoading(true);
     setError("");
     try {
-      const resp = await fetch(`${baseUrl}/api/analytics/filters`);
+      const resp = await fetch(`${baseUrl}/api/analytics/filters`, {
+        headers: { "ngrok-skip-browser-warning": "1" },
+      });
       const meta = await resp.json();
       if (!resp.ok) {
         throw new Error(meta?.detail || "Unable to fetch performance analytics filters");

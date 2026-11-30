@@ -129,7 +129,9 @@ export default function DashboardView({ apiBaseUrl = API_BASE_URL }) {
     setFiltersLoading(true);
     setFiltersError("");
     try {
-      const res = await fetch(`${apiBaseUrl}/api/dashboard/filters`);
+      const res = await fetch(`${apiBaseUrl}/api/dashboard/filters`, {
+        headers: { "ngrok-skip-browser-warning": "1" },
+      });
       if (!res.ok) {
         let msg = `Server returned status ${res.status}`;
         try {
@@ -352,7 +354,10 @@ export default function DashboardView({ apiBaseUrl = API_BASE_URL }) {
     try {
       const res = await fetch(`${apiBaseUrl}/api/dashboard/report`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "1",
+        },
         signal: controller.signal,
         body: JSON.stringify({
           report_type: selectedReport,
