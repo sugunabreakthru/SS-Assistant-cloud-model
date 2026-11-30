@@ -7,13 +7,14 @@
   publish = "dist"
 
 # Proxy /api requests directly to your secure ngrok backend tunnel
-# The Netlify reverse proxy forwards calls seamlessly and eliminates CORS issues
+# Injects ngrok-skip-browser-warning request header to bypass ngrok interstitial HTML
 [[redirects]]
   from = "/api/*"
   to = "https://jigsaw-flattery-unselfish.ngrok-free.dev/api/:splat"
   status = 200
   force = true
-  headers = { ngrok-skip-browser-warning = "1" }
+  [redirects.headers]
+    ngrok-skip-browser-warning = "1"
 
 # Single-Page App (SPA) fallback: route all other client paths to index.html
 [[redirects]]
