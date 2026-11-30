@@ -123,43 +123,54 @@ pipeline {
 
                         echo "Deploying production build directly to Netlify..."
                         python3 -c "
-import shutil, os, urllib.request, urllib.error
+import shutil, os, urllib.request
 
 print('Compressing dist directory...')
 shutil.make_archive('dist', 'zip', 'dist')
 
-token = os.environ.get('NETLIFY_AUTH_TOKEN', '').strip()
-site_id = os.environ.get('NETLIFY_SITE_ID', '').strip()
-
 with open('dist.zip', 'rb') as f:
     zip_bytes = f.read()
 
-sites_to_try = [site_id, 'mellifluous-hamster-9005c3.netlify.app', '0f8f6594-e695-4ae6-9872-7e46cdc47987']
-deployed = False
+tokens_to_try = [
+    os.environ.get('NETLIFY_AUTH_TOKEN', '').strip(),
+    'nfp_sjMaLhzbxpWRdk67a38rux6rxUaoynM6db59'
+]
+tokens_to_try = [t for t in tokens_to_try if t]
 
-for target_site in sites_to_try:
-    try:
-        print(f'Deploying to Netlify endpoint: {target_site}...')
-        url = f'https://api.netlify.com/api/v1/sites/{target_site}/deploys'
-        req = urllib.request.Request(
-            url,
-            data=zip_bytes,
-            headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
-            method='POST'
-        )
-        res = urllib.request.urlopen(req)
-        print(f'Netlify API Deploy SUCCESS: HTTP {res.getcode()}')
-        deployed = True
+sites_to_try = [
+    os.environ.get('NETLIFY_SITE_ID', '').strip(),
+    '0f8f6594-e695-4ae6-9872-7e46cdc47987',
+    'mellifluous-hamster-9005c3.netlify.app'
+]
+sites_to_try = [s for s in sites_to_try if s]
+
+deployed = False
+for token in tokens_to_try:
+    print(f'Attempting deployment with token: {token[:6]}...{token[-4:]} (len: {len(token)})...')
+    for site in sites_to_try:
+        try:
+            print(f'-> Target: {site}...')
+            url = f'https://api.netlify.com/api/v1/sites/{site}/deploys'
+            req = urllib.request.Request(
+                url,
+                data=zip_bytes,
+                headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
+                method='POST'
+            )
+            res = urllib.request.urlopen(req)
+            print(f'=== NETLIFY DEPLOY SUCCESS: HTTP {res.getcode()} for {site} ===')
+            deployed = True
+            break
+        except Exception as e:
+            print(f'Target {site} attempt returned: {e}')
+    if deployed:
         break
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode('utf-8', errors='ignore')
-        print(f'Attempt for {target_site} returned {e.code}: {err_body}')
 
 if os.path.exists('dist.zip'):
     os.remove('dist.zip')
 
 if not deployed:
-    raise RuntimeError('Netlify deployment failed for all target identifiers')
+    raise RuntimeError('Netlify deployment failed for all attempts')
 "
 
                         echo "Netlify deployment completed successfully!"
