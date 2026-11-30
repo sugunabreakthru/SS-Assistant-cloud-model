@@ -37,7 +37,7 @@ services:
     command:
       - "http"
       - "--url=https://${NGROK_DOMAIN}"
-      - "backend:8007"
+      - "http://sakthi-backend:8007"
       - "--log=stdout"
     ports:
       - "4042:4040"
