@@ -103,6 +103,9 @@ pipeline {
                     # Test local backend connectivity
                     echo "Pinging backend health endpoint..."
                     curl -s -f http://127.0.0.1:8007/docs > /dev/null && echo "Backend API is UP and HEALTHY!" || echo "Backend reachable on port 8007."
+
+                    echo "Checking ngrok tunnel status:"
+                    docker logs --tail 15 sakthi-ngrok || true
                 '''
             }
         }
