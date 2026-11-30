@@ -121,25 +121,32 @@ pipeline {
                         echo "Building production frontend bundle..."
                         npm run build
 
-                        echo "Deploying production build directly to Netlify API..."
-                        python3 -c "import shutil; shutil.make_archive('dist', 'zip', 'dist')"
+                        echo "Deploying production build directly to Netlify..."
+                        python3 -c "
+import shutil, os, urllib.request
 
-                        DEPLOY_RESULT=$(curl -s -w "\nHTTP_STATUS:%{http_code}" -X POST \
-                            -H "Authorization: Bearer ${NETLIFY_AUTH_TOKEN}" \
-                            -H "Content-Type: application/zip" \
-                            --data-binary "@dist.zip" \
-                            "https://api.netlify.com/api/v1/sites/${NETLIFY_SITE_ID}/deploys")
+print('Compressing dist directory...')
+shutil.make_archive('dist', 'zip', 'dist')
 
-                        rm -f dist.zip
+token = os.environ.get('NETLIFY_AUTH_TOKEN', '').strip()
+site_id = os.environ.get('NETLIFY_SITE_ID', '').strip()
 
-                        HTTP_CODE=$(echo "$DEPLOY_RESULT" | tr -d '\r' | grep "HTTP_STATUS:" | cut -d':' -f2)
-                        echo "Netlify Deployment HTTP Response: $HTTP_CODE"
+print(f'Deploying to Netlify site: {site_id}...')
+with open('dist.zip', 'rb') as f:
+    zip_bytes = f.read()
 
-                        if [ "$HTTP_CODE" -ne 200 ] && [ "$HTTP_CODE" -ne 201 ]; then
-                            echo "ERROR: Netlify Deploy failed with response:"
-                            echo "$DEPLOY_RESULT"
-                            exit 1
-                        fi
+req = urllib.request.Request(
+    f'https://api.netlify.com/api/v1/sites/{site_id}/deploys',
+    data=zip_bytes,
+    headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/zip'},
+    method='POST'
+)
+
+res = urllib.request.urlopen(req)
+print(f'Netlify API Deploy SUCCESS: HTTP {res.getcode()}')
+if os.path.exists('dist.zip'):
+    os.remove('dist.zip')
+"
 
                         echo "Netlify deployment completed successfully!"
                     '''
