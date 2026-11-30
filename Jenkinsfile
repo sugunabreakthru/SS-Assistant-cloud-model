@@ -22,7 +22,7 @@ pipeline {
         // Secure credentials retrieved from Jenkins Credentials Store
         // Set these in Jenkins: Manage Jenkins -> Credentials -> System -> Global credentials
         NETLIFY_AUTH_TOKEN = credentials('netlify-auth-token')
-        NETLIFY_SITE_ID    = credentials('netlify-site-id')
+        NETLIFY_SITE_ID    = '0f8f6594-e695-4ae6-9872-7e46cdc47987'
         NGROK_AUTHTOKEN    = credentials('ngrok-auth-token')
 
         // Static ngrok domain
@@ -148,7 +148,7 @@ pipeline {
             echo "==================================================================="
         }
         always {
-            cleanWs(deleteDirs: false, notFailBuild: true)
+            echo "CI/CD Pipeline Execution Finished."
         }
     }
 }
