@@ -1,0 +1,41 @@
+# ==============================================================================
+# BACKEND DOCKERIGNORE - SECURITY & IMAGE SIZE OPTIMIZATION
+# Prevents sensitive files and local cache from being baked into Docker image
+# ==============================================================================
+
+# Environment files with secrets
+.env
+*.env
+*.env.*
+!.env.example
+
+# Git metadata
+.git
+.gitignore
+
+# Python virtual environment & cache
+.venv
+venv
+ENV
+env
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.coverage
+htmlcov
+
+# IDE & Editor files
+.vscode
+.idea
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test scripts & local database files
+*.db
+*.sqlite3
+test_*.py
+tests

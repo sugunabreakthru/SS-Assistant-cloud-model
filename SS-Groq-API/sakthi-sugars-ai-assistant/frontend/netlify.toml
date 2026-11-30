@@ -1,0 +1,22 @@
+# ==============================================================================
+# SAKTHI SUGARS AI ASSISTANT - NETLIFY CONFIGURATION
+# ==============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Proxy /api requests directly to your secure ngrok backend tunnel
+# The Netlify reverse proxy forwards calls seamlessly and eliminates CORS issues
+[[redirects]]
+  from = "/api/*"
+  to = "https://jigsaw-flattery-unselfish.ngrok-free.dev/api/:splat"
+  status = 200
+  force = true
+  headers = { ngrok-skip-browser-warning = "1" }
+
+# Single-Page App (SPA) fallback: route all other client paths to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,55 @@
+# ==============================================================================
+# SAKTHI SUGARS AI ASSISTANT - DOCKER COMPOSE CONFIGURATION
+# Services:
+#   1. FastAPI Backend (Port 8007)
+#   2. Secure ngrok Tunnel (Port 8007 -> Public HTTPS URL)
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. FastAPI Backend Service (Python 3.11 + Microsoft ODBC 18)
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sakthi-backend
+    restart: unless-stopped
+    ports:
+      - "8007:8007"
+    env_file:
+      - ./backend/.env
+    extra_hosts:
+      # Allows backend container to access host machine services (PostgreSQL, local DBs)
+      - "host.docker.internal:host-gateway"
+    networks:
+      - sakthi_network
+
+  # ----------------------------------------------------------------------------
+  # 2. Secure ngrok Public Tunnel
+  # Securely exposes the backend port 8007 to the public internet without opening router ports.
+  # Tokens and domains are passed dynamically via environment variables / Jenkins credentials.
+  # ----------------------------------------------------------------------------
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: sakthi-ngrok
+    restart: unless-stopped
+    command:
+      - "http"
+      - "--domain=${NGROK_DOMAIN}"
+      - "backend:8007"
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      # Web Inspect UI (accessible locally on the Linux server)
+      - "4040:4040"
+    depends_on:
+      - backend
+    networks:
+      - sakthi_network
+
+networks:
+  sakthi_network:
+    driver: bridge
