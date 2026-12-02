@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Sakthi Sugars Corporate Identity Colors */
+  --sakthi-blue: #1e5f9e;
+  --sakthi-blue-dark: #154777;
+  --sakthi-blue-light: #2574be;
+  --sakthi-blue-soft: rgba(30, 95, 158, 0.08);
+  --sakthi-blue-border: rgba(30, 95, 158, 0.25);
+
+  /* Clean White Palette */
+  --bg-app: #ffffff;
+  --bg-app-gradient: #ffffff;
+  
+  /* Glass Surfaces */
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #f9fafb;
+  --glass-card: #ffffff;
+  --glass-card-hover: #f9fafb;
+  --glass-border: #f3f4f6;
+  --glass-border-subtle: #f3f4f6;
+  --glass-border-active: rgba(249, 115, 22, 0.35);
+  --glass-blur: blur(16px);
+  --glass-blur-deep: blur(24px);
+
+  /* Sidebar Tokens */
+  --bg-sidebar: #fafafa;
+  --bg-sidebar-hover: #f3f4f6;
+  --bg-sidebar-active: #ffedd5;
+
+  /* Bubble Tokens */
+  --bg-bubble-user: #ffedd5;
+  --bg-bubble-assistant: #ffffff;
+  --bg-input: #ffffff;
+  --bg-code: #fffaf5;
+
+  /* Orange Accents */
+  --accent-orange: #ea580c;
+  --accent-orange-light: #f97316;
+  --accent-orange-soft: #ffedd5;
+  --accent-orange-gradient: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  --accent-orange-glow: rgba(234, 88, 12, 0.22);
+  --accent-orange-dark: #c2410c;
+
+  /* Status Colors */
+  --accent-emerald: #10b981;
+  --accent-blue: #1e5f9e;
+
+  /* Text Tokens */
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --text-dim: #9ca3af;
+  --text-brand: #1e5f9e;
+  --text-orange: #c2410c;
+
+  /* Glass Borders */
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-active: rgba(249, 115, 22, 0.3);
+  --border-orange: rgba(234, 88, 12, 0.45);
+
+  /* Shadows */
+  --shadow-glass: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 20px rgba(234, 88, 12, 0.18);
+
+  --sidebar-width: 270px;
+}
+
+/* ==========================================================================
+   Dark Theme Design System Tokens
+   ========================================================================== */
+[data-theme="dark"] {
+  /* Sakthi Sugars Corporate Identity Colors - Dark Mode Harmonized */
+  --sakthi-blue: #38bdf8;
+  --sakthi-blue-dark: #0284c7;
+  --sakthi-blue-light: #7dd3fc;
+  --sakthi-blue-soft: rgba(56, 189, 248, 0.12);
+  --sakthi-blue-border: rgba(56, 189, 248, 0.3);
+
+  /* Clean Dark Canvas & Surfaces */
+  --bg-app: #0b0f19;
+  --bg-app-gradient: #0b0f19;
+  
+  /* Glass Surfaces */
+  --glass-bg: #151d2f;
+  --glass-bg-hover: #1e293b;
+  --glass-card: #151d2f;
+  --glass-card-hover: #1e293b;
+  --glass-border: #222f46;
+  --glass-border-subtle: #1e293b;
+  --glass-border-active: rgba(249, 115, 22, 0.5);
+
+  /* Sidebar Tokens */
+  --bg-sidebar: #0e1422;
+  --bg-sidebar-hover: #182236;
+  --bg-sidebar-active: #311c10;
+
+  /* Bubble Tokens */
+  --bg-bubble-user: #3b1908;
+  --bg-bubble-assistant: #151d2f;
+  --bg-input: #151d2f;
+  --bg-code: #0b0f19;
+
+  /* Orange Accents */
+  --accent-orange: #f97316;
+  --accent-orange-light: #fb923c;
+  --accent-orange-soft: #351c10;
+  --accent-orange-gradient: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  --accent-orange-glow: rgba(249, 115, 22, 0.3);
+  --accent-orange-dark: #c2410c;
+
+  /* Status Colors */
+  --accent-emerald: #34d399;
+  --accent-blue: #38bdf8;
+
+  /* Text Tokens */
+  --text-main: #ffffff;
+  --text-muted: #e2e8f0;
+  --text-dim: #cbd5e1;
+  --text-brand: #38bdf8;
+  --text-orange: #fb923c;
+
+  /* Glass Borders */
+  --border-subtle: #222f46;
+  --border-active: rgba(249, 115, 22, 0.45);
+  --border-orange: rgba(249, 115, 22, 0.5);
+
+  /* Shadows */
+  --shadow-glass: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 20px rgba(249, 115, 22, 0.28);
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-main);
+  background: var(--bg-app);
+  color: var(--text-main);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceDot {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Global utility classes */
+.code-font {
+  font-family: var(--font-mono);
+}
+
+.heading-font {
+  font-family: var(--font-heading);
+}
+
+
+/* Dark Mode Scrollbars */
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

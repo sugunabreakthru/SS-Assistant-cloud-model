@@ -1,0 +1,2185 @@
+[
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Cane_Divertion",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Registered_unit_name",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Diverted_unit_name",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Accounts_DocumentNo",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Accounts_DocumentDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Imported_Date",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "wgt_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "weightmentno",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "weighmentdate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "ryotno",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "plotno",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "gangcode",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "gangname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "gangm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "vehicleno",
+        "type": "VARCHAR(15) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "netweight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Burnt_cane_flag",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "loadtype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlotDistance",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "AdditionalDistance",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "transportrate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "cuttingrate",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "SMPAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "APSAAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "AdditionalCaneAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Other_CreditAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "TransportSubsidyAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "TransportAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "harvestingamt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "StateLabourFundAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "BurntCaneDeductionAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "DieselAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "dieselqty",
+        "type": "DECIMAL(7, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Other_DebitAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "plotm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "divisionm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Last_load_flag",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Under_Tonnage_Weight",
+        "type": "DECIMAL(7, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Under_Tonnage_Charges",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Harvester_LastLoad_Under_TonnageAmt_Debit_To_Factory",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "apsaamt2",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "CaneRateDeductionAmt",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Cane_Crushed_UnitM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Cane_Registered_UnitM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "plotm_uid1",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "plottype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "varietyname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantRatoon",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "pr_date",
+        "type": "SMALLDATETIME",
+        "nullable": true
+      },
+      {
+        "name": "PlantSpacing",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_FARMER_COUNT_DATA1",
+    "columns": [
+      {
+        "name": "company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "rep_date",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "Group_cd",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Opening_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "plotover_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "partial_plotover_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "renewal_ratoon_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "renewal_plant_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "new_farmer_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "closing_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "discontined_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Opening_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "plotover_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "partial_plotover_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "renewal_ratoon_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "renewal_plant_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "new_farmer_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "closing_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "discontined_nos",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "divcode",
+        "type": "VARCHAR(15) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "divname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "seccode",
+        "type": "VARCHAR(15) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "secname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "empname",
+        "type": "VARCHAR(70) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_MD_Registration_Review",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rep_date",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "FY_Code",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "Monname",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Bal_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": true
+      },
+      {
+        "name": "Reg_Month",
+        "type": "DATE",
+        "nullable": true
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_ParameterM",
+    "columns": [
+      {
+        "name": "UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "ParametertypeM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Parametername",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Statusid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Plot_DisposalExtent",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "DocumentDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "otherwisedisposal_pid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "odextent",
+        "type": "DECIMAL(10, 2)",
+        "nullable": false
+      },
+      {
+        "name": "DisposalType",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "RyotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "plottype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "varietycode",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "varietyname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "plantratoon",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "plotover_flag",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Plotwise_Supply",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "season",
+        "type": "VARCHAR(4) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "DivCode",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Division_Name",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "SecCode",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Section_Name",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "FarmerNo",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Farmer_name",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlotM_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotType",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlotNo",
+        "type": "BIGINT",
+        "nullable": true
+      },
+      {
+        "name": "DateOfPlantRatoon",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "PlotOverDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Extent",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "PlantRatoon",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "VarietyName",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Crushed_Qty",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Diverted_Qty",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Setts_Qty",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Total_Qty",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Harvester_flag",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "NoDays",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "MonInd",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "PlantSpacing",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantSystem",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "soiltype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "irrigation",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "SpecialType",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "trail",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "nursery",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "intercrop",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Registration",
+    "columns": [
+      {
+        "name": "COMPANY_CD",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "CaneProcess_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "DocumentNo",
+        "type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "RegisteredDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "UYM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "RyotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotNo",
+        "type": "BIGINT",
+        "nullable": true
+      },
+      {
+        "name": "PlotType",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "VarietyM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "OMillPlotcode",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "DateOfPlantRatoon",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "RegisterationPaper",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "Addldetails",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "FieldName",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantRatoon_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Distance",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Extent",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "MaturityDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "PhysiologyDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Soil_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Plantspacing_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Plantsysid_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Nursery_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Trail_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Intercrop_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "spltype_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Irrigation_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Dripflag",
+        "type": "BIT",
+        "nullable": true
+      },
+      {
+        "name": "Own_Leased",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "PartyBankM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "GovtKhataNo",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Agreementno",
+        "type": "DECIMAL(10, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Clrequiredflag",
+        "type": "BIT",
+        "nullable": true
+      },
+      {
+        "name": "BasicDataMList_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotOverDate",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "OldUYM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "OldPlotID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "DivisionM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SectionM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "VillageM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "CropLoanFeasibility_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "FertilizerScheduleM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "FertilizerPartyM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "InsurancePartyM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Insuranceamt",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Insuranceno",
+        "type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Insurancedate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "CroploanGenerated",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "RowID",
+        "type": "DECIMAL(18, 0)",
+        "nullable": false
+      },
+      {
+        "name": "CaneProcessStatusID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "LandType_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Terrian_Road_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Ayacutid_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Hamlet_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Registered_UnitM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PreparedDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "DripType_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Zonem_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "varietycode",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "varietyname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantRatoon",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantSpacing",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlantSystem",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "SpecialType",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "trail",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "nursery",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "intercrop",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "irrigation",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "soiltype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      }
+    ],
+    "primary_key": [
+      "PlotM_UID"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Setts_Supply_Receipt",
+    "columns": [
+      {
+        "name": "company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_docno",
+        "type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "sup_docdate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "PreparedDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Sup_ryotm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_SettsType_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_settstype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "sup_Qtyinnumbers",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "sup_Qtyintonnes",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "sup_rate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "sup_gangm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_gang_rate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "sup_gang_amount",
+        "type": "DECIMAL(8, 2)",
+        "nullable": false
+      },
+      {
+        "name": "sup_loading_rate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": true
+      },
+      {
+        "name": "sup_loading_amount",
+        "type": "DECIMAL(8, 2)",
+        "nullable": true
+      },
+      {
+        "name": "sup_divisionm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Age",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "Sup_season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_plotm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sup_divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_plottype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "sup_sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "sup_village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_varietname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_pr_date",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "sup_pr",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sup_plspace",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_Docno",
+        "type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Rec_Docdate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Rec_caneprocess_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_distance",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_qtyinnumbers",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Rec_Qtyintonnes",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "Rec_Rate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_tr_amount",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_tr_subs_amount",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_loading_amount",
+        "type": "DECIMAL(8, 2)",
+        "nullable": true
+      },
+      {
+        "name": "rec_tripbasis_trans_flag",
+        "type": "VARCHAR(1) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Rec_GrossQtyintonnes",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_TrashQtyintonnes",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Revised_Setts_Amount_Add",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Revised_Transport_Amount_Add",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Revised_Transport_Subsidy_Amount_Add",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Setts_Subsidy_Rate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Revised_Setts_Subsidy_Amount_Add",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "vehicleno",
+        "type": "VARCHAR(15) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "UYM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "Rec_Season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "rec_plotm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Rec_divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_plottype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Rec_sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "Rec_village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_varietname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_pr_date",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "Rec_pr",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "Rec_plspace",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "SettsSupplytoRyot_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsReceiptFactory_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsReceipts_AccountsTrans_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "SettsSupplier_RyotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsSupplier_PlotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsReceiver_RyotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsReceiver_PlotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "SettsReceiver_UYM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "sup_uid",
+      "Rec_uid"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_CMS_Target_data",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_CD",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "season",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Target_Date",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "sectionm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "section_name",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "divisionm_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "divcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "division_name",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Plant_extent",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Ratoon_extent",
+        "type": "DECIMAL(14, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Target_To_date",
+        "type": "SMALLDATETIME",
+        "nullable": true
+      },
+      {
+        "name": "Weekno",
+        "type": "VARCHAR(2) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "UserName",
+        "type": "VARCHAR(6) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "CreatedDate",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "uid",
+      "Target_Date"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "mis_cms_weighment",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "wgt_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "ReceptionNo",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "WeightmentNo",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "ReceptionDate",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "WeighmentDate",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "TokenNo",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "wgt_season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "VehicleMOwnerList_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "GangM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "ImportedGang",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "Load_PID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "RyotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "CaneRateM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "PlotDistance",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "AdditionalDistance",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "TransportRate",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Priority",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "ReceptionShiftno",
+        "type": "DECIMAL(1, 0)",
+        "nullable": false
+      },
+      {
+        "name": "BurntCane",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "BMTrequired",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "TripbasisTransportAmount",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "InPlatformno",
+        "type": "DECIMAL(1, 0)",
+        "nullable": false
+      },
+      {
+        "name": "OutPlatformno",
+        "type": "DECIMAL(1, 0)",
+        "nullable": false
+      },
+      {
+        "name": "InWeightmethod",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "OutWeightmethod",
+        "type": "BIT",
+        "nullable": false
+      },
+      {
+        "name": "InWeight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "OutWeight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "BinderWeight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "FMatpercentage",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Foreignwgtded",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "NetWeight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Additionalwgt",
+        "type": "DECIMAL(12, 3)",
+        "nullable": false
+      },
+      {
+        "name": "Tandam",
+        "type": "DECIMAL(1, 0)",
+        "nullable": false
+      },
+      {
+        "name": "InDate",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "OutDate",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "WeightmentShiftno",
+        "type": "DECIMAL(1, 0)",
+        "nullable": false
+      },
+      {
+        "name": "StatusID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "TripsheetTList_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "CuttingRate",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "DieselBunkM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "DieselQty",
+        "type": "DECIMAL(7, 3)",
+        "nullable": false
+      },
+      {
+        "name": "AmtToTransporterAdvicedBySupplier",
+        "type": "DECIMAL(12, 2)",
+        "nullable": false
+      },
+      {
+        "name": "BrokerCautionDepositRate",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "BrokerCanePriceT_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "uym_uid",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "ryotno",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "ryotname",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "plotno",
+        "type": "BIGINT",
+        "nullable": true
+      },
+      {
+        "name": "extent",
+        "type": "DECIMAL(6, 2)",
+        "nullable": false
+      },
+      {
+        "name": "podate",
+        "type": "DATETIME",
+        "nullable": true
+      },
+      {
+        "name": "plottype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "divcd",
+        "type": "DECIMAL(13, 0)",
+        "nullable": true
+      },
+      {
+        "name": "division",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "sectcd",
+        "type": "VARCHAR(12) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "section",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "vil_cd",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "village",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "taluk",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "variety",
+        "type": "VARCHAR(10) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "PlantRatoon",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "pr_date",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "distance",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "othermilldistance",
+        "type": "DECIMAL(4, 0)",
+        "nullable": true
+      },
+      {
+        "name": "vehicleno",
+        "type": "VARCHAR(15) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "TareWeight",
+        "type": "DECIMAL(12, 3)",
+        "nullable": true
+      },
+      {
+        "name": "vehtype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "veh_fueltype",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      },
+      {
+        "name": "har_size",
+        "type": "VARCHAR(7) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "plantspacing",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      }
+    ],
+    "primary_key": [
+      "wgt_uid"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "MIS_Rainfall_data",
+    "columns": [
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Location_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "season",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "DocumentDate",
+        "type": "SMALLDATETIME",
+        "nullable": false
+      },
+      {
+        "name": "UYM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": true
+      },
+      {
+        "name": "RainfallLocationM_UID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Minimumtemp",
+        "type": "DECIMAL(5, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Maximumtemp",
+        "type": "DECIMAL(5, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Rainfallunits",
+        "type": "DECIMAL(4, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Rainfallcms",
+        "type": "DECIMAL(5, 2)",
+        "nullable": false
+      },
+      {
+        "name": "Humidity",
+        "type": "DECIMAL(5, 2)",
+        "nullable": false
+      },
+      {
+        "name": "StatusID",
+        "type": "DECIMAL(12, 0)",
+        "nullable": false
+      },
+      {
+        "name": "Location",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "DivShortname",
+        "type": "VARCHAR(6) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "UID"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "schema": "dbo",
+    "table": "Trn_Date_Mst",
+    "columns": [
+      {
+        "name": "Trn_Date",
+        "type": "DATETIME",
+        "nullable": false
+      },
+      {
+        "name": "CrushingSeason",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlantingSeason",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "FinancialYear",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "PlantingWeek",
+        "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": false
+      },
+      {
+        "name": "Company_cd",
+        "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+        "nullable": true
+      }
+    ],
+    "primary_key": [],
+    "foreign_keys": []
+  }
+]

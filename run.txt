@@ -5,7 +5,7 @@
 # ------------------------------------------------------------------------------
 # TERMINAL 1: BACKEND (FastAPI - Port 8000)
 # ------------------------------------------------------------------------------
-cd "SS-Groq-API/sakthi-sugars-ai-assistant/backend"
+cd "backend"
 
 source venv/bin/activate 
 
@@ -21,7 +21,7 @@ python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 # ------------------------------------------------------------------------------
 # TERMINAL 2: FRONTEND (React + Vite - Port 5174)
 # ------------------------------------------------------------------------------
-cd "SS-Groq-API/sakthi-sugars-ai-assistant/frontend"
+cd "frontend"
 npm run dev
 
 # Frontend Web Application: http://localhost:5174
